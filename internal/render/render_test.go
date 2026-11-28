@@ -43,20 +43,17 @@ func TestRenderHTMLAndDOT(t *testing.T) {
 	if !strings.Contains(string(htmlContent), "octocat") {
 		t.Errorf("RenderHTML(%q) output missing account name %q", htmlPath, "octocat")
 	}
-	if !strings.Contains(string(htmlContent), "cytoscape") {
-		t.Errorf("RenderHTML(%q) output missing cytoscape script", htmlPath)
+	if !strings.Contains(string(htmlContent), "repotographer-graph") {
+		t.Errorf("RenderHTML(%q) output missing repotographer-graph web component", htmlPath)
 	}
-	if !strings.Contains(string(htmlContent), "searchInput") {
-		t.Errorf("RenderHTML(%q) output missing searchInput", htmlPath)
+	if !strings.Contains(string(htmlContent), "Topographic Atlas") {
+		t.Errorf("RenderHTML(%q) output missing Topographic Atlas mode", htmlPath)
 	}
-	if !strings.Contains(string(htmlContent), "btnLegend") {
-		t.Errorf("RenderHTML(%q) output missing btnLegend", htmlPath)
+	if !strings.Contains(string(htmlContent), "inspector") {
+		t.Errorf("RenderHTML(%q) output missing inspector drawer", htmlPath)
 	}
-	if !strings.Contains(string(htmlContent), "inspConnections") {
-		t.Errorf("RenderHTML(%q) output missing inspConnections", htmlPath)
-	}
-	if !strings.Contains(string(htmlContent), "safeFit") {
-		t.Errorf("RenderHTML(%q) output missing safeFit helper", htmlPath)
+	if strings.Contains(string(htmlContent), "esm.sh") {
+		t.Errorf("RenderHTML(%q) output should be hermetic with no esm.sh CDN dependency", htmlPath)
 	}
 
 	dotPath := filepath.Join(tmpDir, "graph.dot")

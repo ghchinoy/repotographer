@@ -15,14 +15,18 @@ import (
 //go:embed templates/graph.html.tmpl
 var htmlTemplateContent string
 
+//go:embed templates/repotographer-graph.js
+var componentJSContent string
+
 type templateData struct {
 	Account     string
 	AccountType string
 	Stats       model.Stats
 	GraphJSON   template.JS
+	ComponentJS template.JS
 }
 
-// RenderHTML produces a self-contained interactive Cytoscape.js HTML visualizer.
+// RenderHTML produces a self-contained interactive WebGL2 HTML visualizer (Sigma.js v3 + Topographic Atlas).
 func RenderHTML(graph *model.Graph, outputPath string) error {
 	graphBytes, err := json.MarshalIndent(graph, "    ", "  ")
 	if err != nil {
@@ -39,6 +43,7 @@ func RenderHTML(graph *model.Graph, outputPath string) error {
 		AccountType: graph.AccountType,
 		Stats:       graph.Stats,
 		GraphJSON:   template.JS(string(graphBytes)),
+		ComponentJS: template.JS(componentJSContent),
 	}
 
 	var buf bytes.Buffer

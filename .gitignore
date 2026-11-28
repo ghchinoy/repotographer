@@ -12,6 +12,7 @@ bin/
 # Output directories from runs
 out/
 dist/
+node_modules/
 *.tmp
 
 # Test coverage
