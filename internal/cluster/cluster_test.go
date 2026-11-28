@@ -64,3 +64,24 @@ func TestBuildDeterministicGraph(t *testing.T) {
 		t.Fatalf("BuildDeterministicGraph(%q, %q, %d repos) len(tax.Assignments) = %d, want 2", "test-user", "user", len(repos), len(tax.Assignments))
 	}
 }
+
+func TestHasToken_NoFalsePositives(t *testing.T) {
+	tests := []struct {
+		text string
+		kw   string
+		want bool
+	}{
+		{text: "django web framework", kw: "go", want: false},
+		{text: "google cloud platform", kw: "go", want: false},
+		{text: "built in go and cobra", kw: "go", want: true},
+		{text: "email notification service", kw: "ai", want: false},
+		{text: "rust-based wasm runtime", kw: "rust", want: true},
+		{text: "trustworthy systems", kw: "rust", want: false},
+		{text: "model-context-protocol server", kw: "model-context-protocol", want: true},
+	}
+	for _, tc := range tests {
+		if got := hasToken(tc.text, tc.kw); got != tc.want {
+			t.Errorf("hasToken(%q, %q) = %v, want %v", tc.text, tc.kw, got, tc.want)
+		}
+	}
+}

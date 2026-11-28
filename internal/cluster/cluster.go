@@ -2,12 +2,33 @@ package cluster
 
 import (
 	"fmt"
+	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/ghchinoy/repotographer/internal/model"
 )
+
+var (
+	tokenRegexCache sync.Map
+)
+
+// hasToken checks whether kw appears as a whole word/token in text (case-insensitive,
+// assuming both inputs are already lowercased). Prevents short keywords like "go" or "ai"
+// from false-matching substrings inside words like "google", "django", or "email".
+func hasToken(text, kw string) bool {
+	if kw == "" || text == "" {
+		return false
+	}
+	if cached, ok := tokenRegexCache.Load(kw); ok {
+		return cached.(*regexp.Regexp).MatchString(text)
+	}
+	re := regexp.MustCompile(`(?i)(^|[^a-z0-9])` + regexp.QuoteMeta(kw) + `([^a-z0-9]|$)`)
+	tokenRegexCache.Store(kw, re)
+	return re.MatchString(text)
+}
 
 // Standard tech signatures for detection
 type TechSignature struct {
@@ -109,7 +130,7 @@ func DetectStackAndEdges(repo model.Repo, nodeID string, activeTechMap map[strin
 				}
 
 				// Word-boundary check in full text
-				if strings.Contains(fullText, kw) {
+				if hasToken(fullText, kw) {
 					matched = true
 					break
 				}
@@ -126,6 +147,8 @@ func DetectStackAndEdges(repo model.Repo, nodeID string, activeTechMap map[strin
 					Source: nodeID,
 					Target: sig.ID,
 					Label:  "implements",
+					Kind:   "implements",
+					Weight: 1.0,
 				})
 			}
 		}

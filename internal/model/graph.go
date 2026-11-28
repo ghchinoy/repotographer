@@ -51,14 +51,19 @@ type Node struct {
 	CreatedAt    string   `json:"createdAt,omitempty"`
 	Connectivity string   `json:"connectivity,omitempty"` // "connected", "standalone", "bare"
 	Locked       bool     `json:"locked,omitempty"`
+	X            *float64 `json:"x,omitempty"`
+	Y            *float64 `json:"y,omitempty"`
+	Domains      []string `json:"domains,omitempty"`
 }
 
 // Edge represents a directed relation between two nodes.
 type Edge struct {
-	ID     string `json:"id"`
-	Source string `json:"source"`
-	Target string `json:"target"`
-	Label  string `json:"label,omitempty"`
+	ID     string  `json:"id"`
+	Source string  `json:"source"`
+	Target string  `json:"target"`
+	Label  string  `json:"label,omitempty"`
+	Kind   string  `json:"kind,omitempty"`   // "implements", "depends_on", "references", "related_to"
+	Weight float64 `json:"weight,omitempty"` // 1.0 for explicit deps, cosine similarity for semantic edges
 }
 
 // Domain represents a higher-level thematic pillar.
@@ -78,14 +83,16 @@ type Tech struct {
 
 // Stats provides summary metrics of the concept graph.
 type Stats struct {
-	TotalGithubRepos int `json:"totalGithubRepos"`
-	IncludedRepos    int `json:"includedRepos"`
-	DomainCount      int `json:"domainCount"`
-	TechCount        int `json:"techCount"`
-	EdgeCount        int `json:"edgeCount"`
-	ConnectedCount   int `json:"connectedCount"`
-	StandaloneCount  int `json:"standaloneCount"`
-	BareCount        int `json:"bareCount"`
+	TotalGithubRepos    int `json:"totalGithubRepos"`
+	IncludedRepos       int `json:"includedRepos"`
+	DomainCount         int `json:"domainCount"`
+	TechCount           int `json:"techCount"`
+	EdgeCount           int `json:"edgeCount"`
+	ConnectedCount      int `json:"connectedCount"`
+	StandaloneCount     int `json:"standaloneCount"`
+	BareCount           int `json:"bareCount"`
+	DependencyEdgeCount int `json:"dependencyEdgeCount,omitempty"`
+	SemanticEdgeCount   int `json:"semanticEdgeCount,omitempty"`
 }
 
 // Graph is the full serialization format compatible with ghc.wtf concept-graph components.

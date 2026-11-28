@@ -11,6 +11,7 @@ import (
 	"github.com/ghchinoy/repotographer/internal/github"
 	"github.com/ghchinoy/repotographer/internal/model"
 	"github.com/ghchinoy/repotographer/internal/render"
+	"github.com/ghchinoy/repotographer/internal/semantic"
 	"github.com/ghchinoy/repotographer/internal/taxonomy"
 	"github.com/spf13/cobra"
 )
@@ -45,6 +46,11 @@ func init() {
 	mapCmd.Flags().Bool("include-archived", false, "Include archived repositories in mapping")
 	mapCmd.Flags().Bool("min-signal", true, "Filter out completely empty repositories with no desc/topics/lang/stars")
 	mapCmd.Flags().String("taxonomy", "", "Optional path to a custom taxonomy.json to apply instead of generating one")
+	mapCmd.Flags().Bool("manifests", true, "Inspect go.mod/package.json/pyproject.toml/Cargo.toml via GraphQL for internal dependency edges")
+	mapCmd.Flags().Bool("embeddings", true, "Compute Gemini semantic similarity edges and 2D PCA (x,y) coordinates")
+	mapCmd.Flags().String("embed-model", "gemini-embedding-001", "Embedding model for semantic edges and 2D projection")
+	mapCmd.Flags().Float64("sim-threshold", 0.72, "Minimum cosine similarity for semantic related_to edges")
+	mapCmd.Flags().Int("sim-topk", 3, "Maximum semantic related_to edges per repository")
 
 	// Flags for suggest
 	suggestCmd.Flags().String("type", "auto", "Account type: 'user', 'org', or 'auto'")
@@ -76,6 +82,11 @@ var mapCmd = &cobra.Command{
 		minSignal, _ := cmd.Flags().GetBool("min-signal")
 		customTaxPath, _ := cmd.Flags().GetString("taxonomy")
 		accType, _ := cmd.Flags().GetString("type")
+		useManifests, _ := cmd.Flags().GetBool("manifests")
+		useEmbeddings, _ := cmd.Flags().GetBool("embeddings")
+		embedModel, _ := cmd.Flags().GetString("embed-model")
+		simThreshold, _ := cmd.Flags().GetFloat64("sim-threshold")
+		simTopK, _ := cmd.Flags().GetInt("sim-topk")
 
 		fmt.Printf("🔍 Fetching public repositories for '%s' via `gh`...\n", owner)
 		repos, err := github.FetchRepos(github.FetchOptions{
@@ -94,6 +105,34 @@ var mapCmd = &cobra.Command{
 		graph, tax := cluster.BuildDeterministicGraph(owner, accType, repos, minSignal)
 		fmt.Printf("✓ Concept graph initialized: %d repos included across %d tech hubs.\n",
 			graph.Stats.IncludedRepos, graph.Stats.TechCount)
+
+		// Extract internal manifest dependency edges (repo -> repo)
+		if useManifests {
+			knownRepoIDs := make(map[string]string, graph.Stats.IncludedRepos)
+			var repoNames []string
+			for _, n := range graph.Nodes {
+				if n.Type == "repo" {
+					knownRepoIDs[strings.ToLower(n.Label)] = n.ID
+					repoNames = append(repoNames, n.Label)
+				}
+			}
+			fmt.Printf("📦 Scanning manifests across %d repos via batched GraphQL...\n", len(repoNames))
+			manifests, err := github.FetchManifests(owner, repoNames)
+			if err != nil {
+				fmt.Printf("⚠️  Manifest dependency scan notice: %v\n", err)
+			} else {
+				depEdges := github.ExtractInternalDeps(owner, manifests, knownRepoIDs)
+				if len(depEdges) > 0 {
+					graph.Edges = append(graph.Edges, depEdges...)
+					graph.Stats.DependencyEdgeCount = len(depEdges)
+					graph.Stats.EdgeCount = len(graph.Edges)
+					recomputeConnectivityStats(graph)
+					fmt.Printf("✓ Extracted %d internal repo->repo dependency edges.\n", len(depEdges))
+				} else {
+					fmt.Println("✓ Manifest scan complete (0 internal cross-repo dependencies detected).")
+				}
+			}
+		}
 
 		// Apply custom or AI taxonomy
 		if customTaxPath != "" {
@@ -119,6 +158,27 @@ var mapCmd = &cobra.Command{
 				tax = llmTax
 				taxonomy.ApplyTaxonomy(graph, tax)
 				fmt.Printf("✓ Gemini proposed %d thematic domains.\n", len(tax.Domains))
+			}
+		}
+
+		// Compute semantic embeddings, top-k related_to edges, and 2D PCA (x,y) coordinates
+		if useEmbeddings && useLLM {
+			fmt.Printf("🧭 Computing semantic embeddings (%s) & 2D PCA coordinates...\n", embedModel)
+			semCount, err := semantic.EnrichGraph(cmd.Context(), graph, semantic.Options{
+				Enabled:      true,
+				Model:        embedModel,
+				SimThreshold: simThreshold,
+				TopK:         simTopK,
+				LLM: taxonomy.LLMOptions{
+					Enabled:   true,
+					UseVertex: useVertex,
+				},
+			})
+			if err != nil {
+				fmt.Printf("⚠️  Semantic embedding notice: %v\n", err)
+			} else {
+				recomputeConnectivityStats(graph)
+				fmt.Printf("✓ Added %d semantic edges and projected 2D (x,y) coordinates.\n", semCount)
 			}
 		}
 
@@ -315,4 +375,34 @@ var versionCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("repotographer v%s\n", Version)
 	},
+}
+
+// recomputeConnectivityStats refreshes each repo node's connectivity state and
+// aggregate graph stats after manifest dependency or semantic edges are appended.
+func recomputeConnectivityStats(graph *model.Graph) {
+	linked := make(map[string]bool, len(graph.Edges)*2)
+	for _, e := range graph.Edges {
+		linked[e.Source] = true
+		linked[e.Target] = true
+	}
+	connected, standalone, bare := 0, 0, 0
+	for i := range graph.Nodes {
+		if graph.Nodes[i].Type != "repo" {
+			continue
+		}
+		c := cluster.ComputeConnectivity(linked[graph.Nodes[i].ID], graph.Nodes[i].Desc, graph.Nodes[i].Topics, graph.Nodes[i].Stack)
+		graph.Nodes[i].Connectivity = c
+		switch c {
+		case "connected":
+			connected++
+		case "standalone":
+			standalone++
+		default:
+			bare++
+		}
+	}
+	graph.Stats.ConnectedCount = connected
+	graph.Stats.StandaloneCount = standalone
+	graph.Stats.BareCount = bare
+	graph.Stats.EdgeCount = len(graph.Edges)
 }
