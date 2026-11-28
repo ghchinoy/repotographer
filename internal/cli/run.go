@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -16,7 +15,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var Version = "0.2.2"
+var Version = "0.2.3"
 
 // RootCmd is the main entry point for the repotographer CLI.
 var RootCmd = &cobra.Command{
@@ -108,7 +107,7 @@ var mapCmd = &cobra.Command{
 			fmt.Printf("✓ Applied custom taxonomy with %d domains.\n", len(customTax.Domains))
 		} else if useLLM {
 			fmt.Printf("✨ Proposing domain taxonomy with Gemini (%s)...\n", modelName)
-			llmTax, usedLLM, err := taxonomy.SuggestTaxonomy(context.Background(), graph, taxonomy.LLMOptions{
+			llmTax, usedLLM, err := taxonomy.SuggestTaxonomy(cmd.Context(), graph, taxonomy.LLMOptions{
 				Enabled:   true,
 				Model:     modelName,
 				UseVertex: useVertex,
@@ -215,7 +214,7 @@ var suggestCmd = &cobra.Command{
 		tax := detTax
 
 		fmt.Printf("✨ Asking Gemini (%s) to propose domain taxonomy...\n", modelName)
-		llmTax, usedLLM, err := taxonomy.SuggestTaxonomy(context.Background(), graph, taxonomy.LLMOptions{
+		llmTax, usedLLM, err := taxonomy.SuggestTaxonomy(cmd.Context(), graph, taxonomy.LLMOptions{
 			Enabled:   true,
 			Model:     modelName,
 			UseVertex: useVertex,

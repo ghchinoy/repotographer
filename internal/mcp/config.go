@@ -65,7 +65,7 @@ Resolves the installed repotographer binary path and configures recommended envi
 		case "all":
 			printAllConfigs(binPath, envMap)
 		default:
-			return fmt.Errorf("unknown client '%s'. Supported clients: all, claude, cursor, opencode, antigravity", client)
+			return fmt.Errorf("unknown client %q; supported clients: all, claude, cursor, opencode, antigravity", client)
 		}
 
 		return nil

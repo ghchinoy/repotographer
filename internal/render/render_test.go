@@ -41,37 +41,46 @@ func TestRenderHTMLAndDOT(t *testing.T) {
 		t.Fatalf("failed to read rendered HTML: %v", err)
 	}
 	if !strings.Contains(string(htmlContent), "octocat") {
-		t.Errorf("expected HTML to contain account name 'octocat'")
+		t.Errorf("RenderHTML(%q) output missing account name %q", htmlPath, "octocat")
 	}
 	if !strings.Contains(string(htmlContent), "cytoscape") {
-		t.Errorf("expected HTML to include cytoscape script")
+		t.Errorf("RenderHTML(%q) output missing cytoscape script", htmlPath)
 	}
 	if !strings.Contains(string(htmlContent), "searchInput") {
-		t.Errorf("expected HTML to include search input")
+		t.Errorf("RenderHTML(%q) output missing searchInput", htmlPath)
 	}
 	if !strings.Contains(string(htmlContent), "btnLegend") {
-		t.Errorf("expected HTML to include legend overlay")
+		t.Errorf("RenderHTML(%q) output missing btnLegend", htmlPath)
 	}
 	if !strings.Contains(string(htmlContent), "inspConnections") {
-		t.Errorf("expected HTML to include inspector connections container")
+		t.Errorf("RenderHTML(%q) output missing inspConnections", htmlPath)
 	}
 	if !strings.Contains(string(htmlContent), "safeFit") {
-		t.Errorf("expected HTML to include safeFit helper")
+		t.Errorf("RenderHTML(%q) output missing safeFit helper", htmlPath)
 	}
 
 	dotPath := filepath.Join(tmpDir, "graph.dot")
 	if err := RenderDOT(graph, dotPath); err != nil {
-		t.Fatalf("RenderDOT failed: %v", err)
+		t.Fatalf("RenderDOT(%q) failed: %v", dotPath, err)
 	}
 
 	dotContent, err := os.ReadFile(dotPath)
 	if err != nil {
-		t.Fatalf("failed to read rendered DOT: %v", err)
+		t.Fatalf("os.ReadFile(%q) failed: %v", dotPath, err)
 	}
 	if !strings.Contains(string(dotContent), "digraph ConceptGraph") {
-		t.Errorf("expected DOT to contain 'digraph ConceptGraph'")
+		t.Errorf("RenderDOT(%q) output missing %q", dotPath, "digraph ConceptGraph")
 	}
 	if !strings.Contains(string(dotContent), "cluster_domain_tools") {
-		t.Errorf("expected DOT to contain domain cluster 'cluster_domain_tools'")
+		t.Errorf("RenderDOT(%q) output missing domain cluster %q", dotPath, "cluster_domain_tools")
+	}
+}
+
+func TestRenderPNG_RejectsEmptyPath(t *testing.T) {
+	if _, err := RenderPNG("", "out.png"); err == nil {
+		t.Errorf("RenderPNG(%q, %q) succeeded, want error", "", "out.png")
+	}
+	if _, err := RenderPNG("in.dot", ""); err == nil {
+		t.Errorf("RenderPNG(%q, %q) succeeded, want error", "in.dot", "")
 	}
 }

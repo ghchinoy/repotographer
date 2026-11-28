@@ -5,17 +5,33 @@ import (
 	"encoding/json"
 	"fmt"
 	"os/exec"
+	"regexp"
 	"strings"
 
 	"github.com/ghchinoy/repotographer/internal/model"
 )
 
+// validGitHubOwner matches valid GitHub usernames and organization names
+// (1-39 alphanumeric characters or hyphens, starting and ending with an
+// alphanumeric character). This prevents flag/argument injection when passing
+// owner values to `gh`.
+var validGitHubOwner = regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$`)
+
+// ValidateOwner checks that owner is a valid GitHub username or organization
+// name and cannot be interpreted as a CLI flag.
+func ValidateOwner(owner string) error {
+	if !validGitHubOwner.MatchString(owner) {
+		return fmt.Errorf("invalid GitHub owner %q: must be 1-39 alphanumeric characters or hyphens and cannot start or end with a hyphen", owner)
+	}
+	return nil
+}
+
 // FetchOptions configures GitHub repository fetching.
 type FetchOptions struct {
-	Owner        string
-	AccountType  string // "user", "org", or "" (auto)
-	Limit        int
-	IncludeForks bool
+	Owner           string
+	AccountType     string // "user", "org", or "" (auto)
+	Limit           int
+	IncludeForks    bool
 	IncludeArchived bool
 }
 
@@ -43,6 +59,9 @@ func CheckPrerequisites() error {
 
 // FetchRepos retrieves public repositories for a given user or organization using GitHub CLI.
 func FetchRepos(opts FetchOptions) ([]model.Repo, error) {
+	if err := ValidateOwner(opts.Owner); err != nil {
+		return nil, err
+	}
 	if err := CheckPrerequisites(); err != nil {
 		return nil, err
 	}

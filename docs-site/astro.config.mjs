@@ -13,9 +13,9 @@ export default defineConfig({
         src: './src/assets/logo.svg',
         replacesTitle: false,
       },
-      social: {
-        github: 'https://github.com/ghchinoy/repotographer',
-      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/ghchinoy/repotographer' },
+      ],
       plugins: [
         catppuccin({
           dark: 'mocha-sapphire',
@@ -25,15 +25,15 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Getting Started',
-          autogenerate: { directory: 'getting-started' },
+          items: [{ autogenerate: { directory: 'getting-started' } }],
         },
         {
           label: 'User Guides',
-          autogenerate: { directory: 'guides' },
+          items: [{ autogenerate: { directory: 'guides' } }],
         },
         {
           label: 'Reference',
-          autogenerate: { directory: 'reference' },
+          items: [{ autogenerate: { directory: 'reference' } }],
         },
       ],
     }),

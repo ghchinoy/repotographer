@@ -10,7 +10,7 @@ import (
 )
 
 func TestMCPServerToolsRegistration(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 
 	server := mcp_sdk.NewServer(&mcp_sdk.Implementation{
 		Name:    "repotographer-test",
@@ -72,13 +72,13 @@ func TestMCPServerToolsRegistration(t *testing.T) {
 
 	for name, found := range expectedTools {
 		if !found {
-			t.Errorf("expected tool '%s' was not registered in MCP server", name)
+			t.Errorf("ListTools(ctx, nil) missing registered tool %q", name)
 		}
 	}
 }
 
 func TestRenderGraphToolExecution(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 
 	server := mcp_sdk.NewServer(&mcp_sdk.Implementation{
 		Name:    "repotographer-test",
@@ -131,7 +131,7 @@ func TestRenderGraphToolExecution(t *testing.T) {
 	}
 
 	if len(callRes.Content) == 0 {
-		t.Fatalf("expected non-empty content response from render_graph")
+		t.Fatalf("CallTool(%q) returned empty Content, want non-empty", "render_graph")
 	}
 }
 
@@ -147,9 +147,9 @@ func TestMapAccountResultStructure(t *testing.T) {
 	}
 
 	if res.LLMUsed {
-		t.Errorf("expected LLMUsed to be false")
+		t.Errorf("MapAccountResult.LLMUsed = %v, want false", res.LLMUsed)
 	}
 	if res.LLMNote == "" {
-		t.Errorf("expected LLMNote to be populated")
+		t.Errorf("MapAccountResult.LLMNote = %q, want non-empty", res.LLMNote)
 	}
 }

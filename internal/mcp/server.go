@@ -138,7 +138,10 @@ func RunMCPServer(ctx context.Context) error {
 			LLMNote:  llmNote,
 		}
 
-		resJSON, _ := json.Marshal(res)
+		resJSON, err := json.Marshal(res)
+		if err != nil {
+			return nil, nil, fmt.Errorf("marshaling map_github_account result: %w", err)
+		}
 		return &mcp.CallToolResult{
 			Content: []mcp.Content{
 				&mcp.TextContent{Text: string(resJSON)},
@@ -194,7 +197,10 @@ func RunMCPServer(ctx context.Context) error {
 			LLMNote:  llmNote,
 		}
 
-		resJSON, _ := json.Marshal(res)
+		resJSON, err := json.Marshal(res)
+		if err != nil {
+			return nil, nil, fmt.Errorf("marshaling suggest_taxonomy result: %w", err)
+		}
 		return &mcp.CallToolResult{
 			Content: []mcp.Content{
 				&mcp.TextContent{Text: string(resJSON)},
@@ -233,8 +239,13 @@ func RunMCPServer(ctx context.Context) error {
 
 		if formatSet["json"] {
 			p := filepath.Join(outDir, "graph.json")
-			data, _ := json.MarshalIndent(args.Graph, "", "  ")
-			_ = os.WriteFile(p, data, 0644)
+			data, err := json.MarshalIndent(args.Graph, "", "  ")
+			if err != nil {
+				return nil, nil, fmt.Errorf("marshaling graph JSON: %w", err)
+			}
+			if err := os.WriteFile(p, data, 0644); err != nil {
+				return nil, nil, fmt.Errorf("writing graph JSON %q: %w", p, err)
+			}
 			result.JSONPath = p
 		}
 
@@ -261,7 +272,10 @@ func RunMCPServer(ctx context.Context) error {
 			}
 		}
 
-		resJSON, _ := json.Marshal(result)
+		resJSON, err := json.Marshal(result)
+		if err != nil {
+			return nil, nil, fmt.Errorf("marshaling render_graph result: %w", err)
+		}
 		return &mcp.CallToolResult{
 			Content: []mcp.Content{
 				&mcp.TextContent{Text: string(resJSON)},
