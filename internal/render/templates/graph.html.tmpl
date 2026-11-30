@@ -87,6 +87,8 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
     aside.inspector.open { display: flex; }
+    body.capture-mode header { display: none; }
+    body.capture-mode main { height: 100vh; }
     .inspector-head { display: flex; justify-content: space-between; align-items: center; }
     .inspector-domain { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-primary); font-weight: 700; }
     .inspector-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; }
@@ -132,9 +134,25 @@
   </script>
   <script type="module">
     const DATA = {{ .GraphJSON }};
+    const isCapture = new URLSearchParams(window.location.search).get('capture') === '1';
+    if (isCapture) {
+      document.body.classList.add('capture-mode');
+    }
     await customElements.whenDefined('repotographer-graph');
     const el = document.getElementById('graph');
     el.dataset = DATA;
+    if (isCapture) {
+      el.setViewMode('atlas');
+      requestAnimationFrame(() => {
+        if (el.shadowRoot) {
+          const style = document.createElement('style');
+          style.textContent = '.top-bar, .legend-container, .controls-overlay, .hover-pill { display: none !important; }';
+          el.shadowRoot.appendChild(style);
+        }
+        el.fitView();
+        document.documentElement.dataset.atlasReady = 'true';
+      });
+    }
 
     const ins = document.getElementById('inspector');
     const insDomain = document.getElementById('ins-domain');

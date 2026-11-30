@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/ghchinoy/repotographer/internal/cluster"
 	"github.com/ghchinoy/repotographer/internal/github"
@@ -16,7 +17,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var Version = "0.2.3"
+var Version = "0.3.0"
 
 // RootCmd is the main entry point for the repotographer CLI.
 var RootCmd = &cobra.Command{
@@ -37,7 +38,7 @@ func init() {
 	// Flags for map
 	mapCmd.Flags().String("type", "auto", "Account type: 'user', 'org', or 'auto'")
 	mapCmd.Flags().StringP("out", "o", "./out", "Output directory for generated files")
-	mapCmd.Flags().String("format", "html,dot,png,json", "Comma-separated list of formats to generate: html,dot,png,json")
+	mapCmd.Flags().String("format", "html,dot,png,json", "Comma-separated list of formats to generate: html,dot,png,webp,json")
 	mapCmd.Flags().Bool("llm", true, "Use Gemini / Vertex AI to refine domain taxonomy")
 	mapCmd.Flags().Bool("vertex", false, "Use Google Cloud Vertex AI instead of Gemini API key")
 	mapCmd.Flags().String("model", "gemini-3.7-flash", "Gemini model to use for taxonomy suggestions")
@@ -46,6 +47,9 @@ func init() {
 	mapCmd.Flags().Bool("include-archived", false, "Include archived repositories in mapping")
 	mapCmd.Flags().Bool("min-signal", true, "Filter out completely empty repositories with no desc/topics/lang/stars")
 	mapCmd.Flags().String("taxonomy", "", "Optional path to a custom taxonomy.json to apply instead of generating one")
+	mapCmd.Flags().String("since", "", "Include only repositories updated on or after this date (YYYY-MM-DD or RFC3339)")
+	mapCmd.Flags().String("max-age", "", "Include only repositories updated within this window (e.g. 3y, 18m, 90d)")
+	mapCmd.Flags().String("pin", "", "Comma-separated list of repository names to always retain regardless of recency filter")
 	mapCmd.Flags().Bool("manifests", true, "Inspect go.mod/package.json/pyproject.toml/Cargo.toml via GraphQL for internal dependency edges")
 	mapCmd.Flags().Bool("embeddings", true, "Compute Gemini semantic similarity edges and 2D PCA (x,y) coordinates")
 	mapCmd.Flags().String("embed-model", "gemini-embedding-001", "Embedding model for semantic edges and 2D projection")
@@ -58,10 +62,13 @@ func init() {
 	suggestCmd.Flags().Bool("vertex", false, "Use Google Cloud Vertex AI instead of Gemini API key")
 	suggestCmd.Flags().String("model", "gemini-3.7-flash", "Gemini model to use for taxonomy suggestions")
 	suggestCmd.Flags().IntP("limit", "n", 500, "Maximum number of repositories to fetch")
+	suggestCmd.Flags().String("since", "", "Include only repositories updated on or after this date (YYYY-MM-DD or RFC3339)")
+	suggestCmd.Flags().String("max-age", "", "Include only repositories updated within this window (e.g. 3y, 18m, 90d)")
+	suggestCmd.Flags().String("pin", "", "Comma-separated list of repository names to always retain regardless of recency filter")
 
 	// Flags for render
 	renderCmd.Flags().StringP("out", "o", "./out", "Output directory for rendered assets")
-	renderCmd.Flags().String("format", "html,dot,png", "Comma-separated list of formats: html,dot,png")
+	renderCmd.Flags().String("format", "html,dot,png", "Comma-separated list of formats: html,dot,png,webp")
 	renderCmd.Flags().String("taxonomy", "", "Optional path to a custom taxonomy.json to apply before rendering")
 }
 
@@ -87,6 +94,15 @@ var mapCmd = &cobra.Command{
 		embedModel, _ := cmd.Flags().GetString("embed-model")
 		simThreshold, _ := cmd.Flags().GetFloat64("sim-threshold")
 		simTopK, _ := cmd.Flags().GetInt("sim-topk")
+		sinceStr, _ := cmd.Flags().GetString("since")
+		maxAgeStr, _ := cmd.Flags().GetString("max-age")
+		pinStr, _ := cmd.Flags().GetString("pin")
+
+		cutoff, err := github.ParseCutoff(sinceStr, maxAgeStr, time.Now())
+		if err != nil {
+			return err
+		}
+		pinned := github.ParsePinList(pinStr)
 
 		fmt.Printf("🔍 Fetching public repositories for '%s' via `gh`...\n", owner)
 		repos, err := github.FetchRepos(github.FetchOptions{
@@ -100,6 +116,11 @@ var mapCmd = &cobra.Command{
 			return err
 		}
 		fmt.Printf("✓ Retrieved %d repositories from GitHub.\n", len(repos))
+		if !cutoff.IsZero() {
+			totalFetched := len(repos)
+			repos = github.FilterRepos(repos, cutoff, pinned)
+			fmt.Printf("✓ Recency filter (>= %s): kept %d of %d repositories.\n", cutoff.Format("2006-01-02"), len(repos), totalFetched)
+		}
 
 		fmt.Println("🧩 Building concept graph and detecting technology hubs...")
 		graph, tax := cluster.BuildDeterministicGraph(owner, accType, repos, minSignal)
@@ -209,13 +230,31 @@ var mapCmd = &cobra.Command{
 		}
 		fmt.Printf("📝 Taxonomy Curation File: %s\n", taxPath)
 
-		// Render HTML
-		if formatSet["html"] {
-			htmlPath := filepath.Join(outDir, "graph.html")
+		// Render HTML (also needed as input when rendering WebP)
+		htmlPath := filepath.Join(outDir, "graph.html")
+		if formatSet["html"] || formatSet["webp"] {
 			if err := render.RenderHTML(graph, htmlPath); err != nil {
 				return err
 			}
-			fmt.Printf("🌐 Interactive HTML Visualizer: %s\n", htmlPath)
+			if formatSet["html"] {
+				fmt.Printf("🌐 Interactive HTML Visualizer: %s\n", htmlPath)
+			}
+		}
+
+		// Render Topographic Atlas WebP
+		if formatSet["webp"] {
+			webpPath := filepath.Join(outDir, "graph.webp")
+			rendered, err := render.RenderWebP(htmlPath, webpPath)
+			if err != nil {
+				fmt.Printf("⚠️  WebP rendering failed: %v\n", err)
+			} else if rendered {
+				fmt.Printf("🗺️  Topographic Atlas WebP: %s\n", webpPath)
+			} else {
+				fmt.Println("ℹ️  Headless Chrome/Chromium or cwebp/ffmpeg not found on PATH. Skipped WebP generation.")
+			}
+			if !formatSet["html"] {
+				_ = os.Remove(htmlPath)
+			}
 		}
 
 		// Render DOT
@@ -258,6 +297,15 @@ var suggestCmd = &cobra.Command{
 		modelName, _ := cmd.Flags().GetString("model")
 		limit, _ := cmd.Flags().GetInt("limit")
 		accType, _ := cmd.Flags().GetString("type")
+		sinceStr, _ := cmd.Flags().GetString("since")
+		maxAgeStr, _ := cmd.Flags().GetString("max-age")
+		pinStr, _ := cmd.Flags().GetString("pin")
+
+		cutoff, err := github.ParseCutoff(sinceStr, maxAgeStr, time.Now())
+		if err != nil {
+			return err
+		}
+		pinned := github.ParsePinList(pinStr)
 
 		fmt.Printf("🔍 Fetching public repositories for '%s' via `gh`...\n", owner)
 		repos, err := github.FetchRepos(github.FetchOptions{
@@ -268,6 +316,11 @@ var suggestCmd = &cobra.Command{
 		})
 		if err != nil {
 			return err
+		}
+		if !cutoff.IsZero() {
+			totalFetched := len(repos)
+			repos = github.FilterRepos(repos, cutoff, pinned)
+			fmt.Printf("✓ Recency filter (>= %s): kept %d of %d repositories.\n", cutoff.Format("2006-01-02"), len(repos), totalFetched)
 		}
 
 		graph, detTax := cluster.BuildDeterministicGraph(owner, accType, repos, true)
@@ -335,12 +388,29 @@ var renderCmd = &cobra.Command{
 			formatSet[strings.TrimSpace(strings.ToLower(f))] = true
 		}
 
-		if formatSet["html"] {
-			htmlPath := filepath.Join(outDir, "graph.html")
+		htmlPath := filepath.Join(outDir, "graph.html")
+		if formatSet["html"] || formatSet["webp"] {
 			if err := render.RenderHTML(&graph, htmlPath); err != nil {
 				return err
 			}
-			fmt.Printf("🌐 HTML: %s\n", htmlPath)
+			if formatSet["html"] {
+				fmt.Printf("🌐 HTML: %s\n", htmlPath)
+			}
+		}
+
+		if formatSet["webp"] {
+			webpPath := filepath.Join(outDir, "graph.webp")
+			rendered, err := render.RenderWebP(htmlPath, webpPath)
+			if err != nil {
+				fmt.Printf("⚠️  WebP rendering failed: %v\n", err)
+			} else if rendered {
+				fmt.Printf("🗺️  WebP: %s\n", webpPath)
+			} else {
+				fmt.Println("ℹ️  Headless Chrome/Chromium or cwebp/ffmpeg not found. Skipped WebP.")
+			}
+			if !formatSet["html"] {
+				_ = os.Remove(htmlPath)
+			}
 		}
 
 		dotPath := filepath.Join(outDir, "graph.dot")

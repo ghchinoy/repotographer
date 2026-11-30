@@ -81,3 +81,12 @@ func TestRenderPNG_RejectsEmptyPath(t *testing.T) {
 		t.Errorf("RenderPNG(%q, %q) succeeded, want error", "in.dot", "")
 	}
 }
+
+func TestRenderWebP_RejectsEmptyPath(t *testing.T) {
+	if _, err := RenderWebP("", "out.webp"); err == nil {
+		t.Errorf("RenderWebP(%q, %q) succeeded, want error", "", "out.webp")
+	}
+	if _, err := RenderWebP("in.html", ""); err == nil {
+		t.Errorf("RenderWebP(%q, %q) succeeded, want error", "in.html", "")
+	}
+}

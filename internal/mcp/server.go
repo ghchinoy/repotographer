@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/ghchinoy/repotographer/internal/cli"
 	"github.com/ghchinoy/repotographer/internal/cluster"
@@ -31,12 +32,15 @@ var mcpCmd = &cobra.Command{
 
 // MapAccountParams defines the input for the map_github_account MCP tool.
 type MapAccountParams struct {
-	Owner       string `json:"owner" jsonschema:"GitHub username or organization name"`
-	AccountType string `json:"account_type,omitempty" jsonschema:"Optional account type: 'user' or 'org'"`
-	Limit       int    `json:"limit,omitempty" jsonschema:"Maximum number of repositories to analyze (default 500)"`
-	UseLLM      bool   `json:"use_llm,omitempty" jsonschema:"Whether to refine domain taxonomy with Gemini (default true)"`
-	Model       string `json:"model,omitempty" jsonschema:"Gemini model ID to use (default gemini-3.7-flash)"`
-	UseVertex   bool   `json:"use_vertex,omitempty" jsonschema:"Whether to use Google Cloud Vertex AI"`
+	Owner       string   `json:"owner" jsonschema:"GitHub username or organization name"`
+	AccountType string   `json:"account_type,omitempty" jsonschema:"Optional account type: 'user' or 'org'"`
+	Limit       int      `json:"limit,omitempty" jsonschema:"Maximum number of repositories to analyze (default 500)"`
+	UseLLM      bool     `json:"use_llm,omitempty" jsonschema:"Whether to refine domain taxonomy with Gemini (default true)"`
+	Model       string   `json:"model,omitempty" jsonschema:"Gemini model ID to use (default gemini-3.7-flash)"`
+	UseVertex   bool     `json:"use_vertex,omitempty" jsonschema:"Whether to use Google Cloud Vertex AI"`
+	Since       string   `json:"since,omitempty" jsonschema:"Include only repos updated on or after this date (YYYY-MM-DD or RFC3339)"`
+	MaxAge      string   `json:"max_age,omitempty" jsonschema:"Include only repos updated within this window (e.g. 3y, 18m, 90d)"`
+	Pin         []string `json:"pin,omitempty" jsonschema:"Repository names to always retain regardless of recency filter"`
 }
 
 // MapAccountResult defines the output of the map_github_account MCP tool.
@@ -49,11 +53,14 @@ type MapAccountResult struct {
 
 // SuggestTaxonomyParams defines the input for the suggest_taxonomy MCP tool.
 type SuggestTaxonomyParams struct {
-	Owner       string `json:"owner" jsonschema:"GitHub username or organization name"`
-	AccountType string `json:"account_type,omitempty" jsonschema:"Optional account type: 'user' or 'org'"`
-	Limit       int    `json:"limit,omitempty" jsonschema:"Maximum number of repositories to analyze"`
-	Model       string `json:"model,omitempty" jsonschema:"Gemini model ID to use"`
-	UseVertex   bool   `json:"use_vertex,omitempty" jsonschema:"Whether to use Google Cloud Vertex AI"`
+	Owner       string   `json:"owner" jsonschema:"GitHub username or organization name"`
+	AccountType string   `json:"account_type,omitempty" jsonschema:"Optional account type: 'user' or 'org'"`
+	Limit       int      `json:"limit,omitempty" jsonschema:"Maximum number of repositories to analyze"`
+	Model       string   `json:"model,omitempty" jsonschema:"Gemini model ID to use"`
+	UseVertex   bool     `json:"use_vertex,omitempty" jsonschema:"Whether to use Google Cloud Vertex AI"`
+	Since       string   `json:"since,omitempty" jsonschema:"Include only repos updated on or after this date (YYYY-MM-DD or RFC3339)"`
+	MaxAge      string   `json:"max_age,omitempty" jsonschema:"Include only repos updated within this window (e.g. 3y, 18m, 90d)"`
+	Pin         []string `json:"pin,omitempty" jsonschema:"Repository names to always retain regardless of recency filter"`
 }
 
 // SuggestTaxonomyResult defines the output of the suggest_taxonomy MCP tool.
@@ -67,7 +74,7 @@ type SuggestTaxonomyResult struct {
 type RenderGraphParams struct {
 	Graph   model.Graph `json:"graph" jsonschema:"The concept graph data structure to render"`
 	OutDir  string      `json:"out_dir,omitempty" jsonschema:"Directory to save rendered files (defaults to temporary directory)"`
-	Formats []string    `json:"formats,omitempty" jsonschema:"List of formats to produce: html, dot, png, json"`
+	Formats []string    `json:"formats,omitempty" jsonschema:"List of formats to produce: html, dot, png, webp, json"`
 }
 
 // RenderGraphResult defines the output of the render_graph MCP tool.
@@ -75,6 +82,7 @@ type RenderGraphResult struct {
 	HTMLPath string `json:"html_path,omitempty"`
 	DOTPath  string `json:"dot_path,omitempty"`
 	PNGPath  string `json:"png_path,omitempty"`
+	WebPPath string `json:"webp_path,omitempty"`
 	JSONPath string `json:"json_path,omitempty"`
 }
 
@@ -99,6 +107,11 @@ func RunMCPServer(ctx context.Context) error {
 			modelName = "gemini-3.7-flash"
 		}
 
+		cutoff, err := github.ParseCutoff(args.Since, args.MaxAge, time.Now())
+		if err != nil {
+			return nil, nil, err
+		}
+
 		repos, err := github.FetchRepos(github.FetchOptions{
 			Owner:       args.Owner,
 			AccountType: args.AccountType,
@@ -106,6 +119,9 @@ func RunMCPServer(ctx context.Context) error {
 		})
 		if err != nil {
 			return nil, nil, fmt.Errorf("github fetch error: %w", err)
+		}
+		if !cutoff.IsZero() {
+			repos = github.FilterRepos(repos, cutoff, args.Pin)
 		}
 
 		graph, tax := cluster.BuildDeterministicGraph(args.Owner, args.AccountType, repos, true)
@@ -163,6 +179,11 @@ func RunMCPServer(ctx context.Context) error {
 			modelName = "gemini-3.7-flash"
 		}
 
+		cutoff, err := github.ParseCutoff(args.Since, args.MaxAge, time.Now())
+		if err != nil {
+			return nil, nil, err
+		}
+
 		repos, err := github.FetchRepos(github.FetchOptions{
 			Owner:       args.Owner,
 			AccountType: args.AccountType,
@@ -170,6 +191,9 @@ func RunMCPServer(ctx context.Context) error {
 		})
 		if err != nil {
 			return nil, nil, fmt.Errorf("github fetch error: %w", err)
+		}
+		if !cutoff.IsZero() {
+			repos = github.FilterRepos(repos, cutoff, args.Pin)
 		}
 
 		graph, detTax := cluster.BuildDeterministicGraph(args.Owner, args.AccountType, repos, true)
@@ -249,10 +273,22 @@ func RunMCPServer(ctx context.Context) error {
 			result.JSONPath = p
 		}
 
-		if formatSet["html"] {
-			p := filepath.Join(outDir, "graph.html")
-			if err := render.RenderHTML(&args.Graph, p); err == nil {
-				result.HTMLPath = p
+		htmlPath := filepath.Join(outDir, "graph.html")
+		if formatSet["html"] || formatSet["webp"] {
+			if err := render.RenderHTML(&args.Graph, htmlPath); err == nil {
+				if formatSet["html"] {
+					result.HTMLPath = htmlPath
+				}
+			}
+		}
+
+		if formatSet["webp"] {
+			webpPath := filepath.Join(outDir, "graph.webp")
+			if rendered, err := render.RenderWebP(htmlPath, webpPath); err == nil && rendered {
+				result.WebPPath = webpPath
+			}
+			if !formatSet["html"] {
+				_ = os.Remove(htmlPath)
 			}
 		}
 

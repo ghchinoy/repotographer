@@ -1,38 +1,40 @@
 {
-  "generated": "2026-08-22T17:50:02Z",
+  "generated": "2026-11-30T15:09:30Z",
   "topic": "repos",
   "account": "ghchinoy",
   "accountType": "auto",
   "stats": {
-    "totalGithubRepos": 20,
-    "includedRepos": 20,
+    "totalGithubRepos": 102,
+    "includedRepos": 102,
     "domainCount": 4,
     "techCount": 9,
-    "edgeCount": 45,
-    "connectedCount": 18,
-    "standaloneCount": 2,
-    "bareCount": 0
+    "edgeCount": 399,
+    "connectedCount": 102,
+    "standaloneCount": 0,
+    "bareCount": 0,
+    "dependencyEdgeCount": 3,
+    "semanticEdgeCount": 235
   },
   "domains": [
     {
-      "id": "domain_agent_protocols",
-      "label": "Agent Protocols \u0026 Multi-Agent Systems",
-      "blurb": "Protocols, CLI clients, and runtime environments facilitating autonomous Agent-to-Agent (A2A) communication and social simulation."
+      "id": "domain_agents_mcp",
+      "label": "Agentic Systems \u0026 MCP Protocols",
+      "blurb": "Architectures, protocols, and tooling powering agent-to-agent communication, Model Context Protocol servers, and autonomous workflows."
     },
     {
       "id": "domain_voice_audio",
-      "label": "Speech Intelligence \u0026 Voice Interfaces",
-      "blurb": "On-device speech-to-text engines, expressive text-to-speech experimentation, and modern audio UI component libraries."
+      "label": "Speech Runtimes \u0026 Audio Intelligence",
+      "blurb": "Speech-to-text, text-to-speech, and audio streaming engines powering voice agents and interactive sound systems."
     },
     {
-      "id": "domain_mcp_agent_skills",
-      "label": "MCP Servers, Tools \u0026 Agent Skills",
-      "blurb": "Model Context Protocol (MCP) servers, knowledge ingestion tooling, and extensible skill frameworks for autonomous agents."
+      "id": "domain_genai_multimodal",
+      "label": "Multimodal GenAI \u0026 Model Evaluations",
+      "blurb": "Generative vision, multimodal reasoning, model benchmarking, and exploratory applications built on Gemini and diffusion models."
     },
     {
-      "id": "domain_genai_apps_tooling",
-      "label": "GenAI Applications, SDKs \u0026 Developer Tools",
-      "blurb": "Exploratory generative AI applications, client SDKs, computer-use agents, and developer distribution utilities."
+      "id": "domain_cloud_systems_tools",
+      "label": "Cloud Platforms, Infrastructure \u0026 Tooling",
+      "blurb": "Command-line tools, cloud identity and storage integrations, data format converters, and front-end interface systems."
     }
   ],
   "tech": [
@@ -207,84 +209,161 @@
       "source": "system"
     },
     {
-      "id": "repo_docstats",
-      "label": "docstats",
-      "parent": "domain_mcp_agent_skills",
+      "id": "repo_fabulae",
+      "label": "fabulae",
+      "parent": "domain_voice_audio",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/docstats",
-      "homepage": "https://ghchinoy.github.io/docstats/",
-      "desc": "Readability assessment API and MCP Server",
-      "language": "Python",
+      "url": "https://github.com/ghchinoy/fabulae",
+      "desc": "create audio stories from PDFs or existing transcripts",
+      "stars": 3,
+      "language": "Go",
+      "topics": [
+        "gemini",
+        "speech-synthesis"
+      ],
       "stack": [
         "ai",
+        "audio",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-30T05:22:52Z",
+      "createdAt": "2024-09-21T23:03:29Z",
+      "connectivity": "connected",
+      "x": 0.1167,
+      "y": 0.0395
+    },
+    {
+      "id": "repo_scream_ui",
+      "label": "scream-ui",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/scream-ui",
+      "homepage": "https://ghchinoy.github.io/scream-ui/",
+      "desc": "Audio components for Lit",
+      "stars": 1,
+      "language": "TypeScript",
+      "stack": [
+        "audio",
         "frontend",
         "javascript",
-        "mcp",
-        "python"
+        "typescript"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-22T17:48:40Z",
-      "createdAt": "2025-06-06T00:35:31Z",
-      "connectivity": "connected"
-    },
-    {
-      "id": "repo_repotographer",
-      "label": "repotographer",
-      "parent": "domain_genai_apps_tooling",
-      "type": "repo",
-      "url": "https://github.com/ghchinoy/repotographer",
-      "desc": "A concept map for your repositories",
-      "status": "active",
-      "source": "auto",
-      "pushedAt": "2026-08-22T17:42:45Z",
-      "createdAt": "2026-08-22T17:42:45Z",
-      "connectivity": "standalone"
-    },
-    {
-      "id": "repo_agent_skills",
-      "label": "agent-skills",
-      "parent": "domain_mcp_agent_skills",
-      "type": "repo",
-      "url": "https://github.com/ghchinoy/agent-skills",
-      "homepage": "https://ghchinoy.github.io/agent-skills/",
-      "desc": "Agent skills",
-      "language": "JavaScript",
-      "stack": [
-        "ai",
-        "frontend",
-        "javascript"
-      ],
-      "status": "active",
-      "source": "auto",
-      "pushedAt": "2026-08-22T17:41:31Z",
-      "createdAt": "2026-04-17T04:16:51Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-11-30T03:34:10Z",
+      "createdAt": "2026-02-13T15:58:44Z",
+      "connectivity": "connected",
+      "x": 0.8464,
+      "y": -0.5956
     },
     {
       "id": "repo_homebrew_tap",
       "label": "homebrew-tap",
-      "parent": "domain_genai_apps_tooling",
+      "parent": "domain_cloud_systems_tools",
       "type": "repo",
       "url": "https://github.com/ghchinoy/homebrew-tap",
+      "stars": 1,
       "language": "Ruby",
       "stack": [
         "ruby"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-21T20:22:48Z",
+      "pushedAt": "2026-11-29T21:43:32Z",
       "createdAt": "2026-06-27T14:39:58Z",
-      "connectivity": "standalone"
+      "connectivity": "connected",
+      "x": 0.227,
+      "y": -0.2068
+    },
+    {
+      "id": "repo_go_rmscene",
+      "label": "go-rmscene",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/go-rmscene",
+      "desc": "Pure-Go, zero-dependency library and CLI for reading/writing reMarkable .rm v6 (and v5) files, bidirectional Markdown \u003c-\u003e .rm conversion, and SVG rendering. Inspired by ricklupton/ and ddvk/.",
+      "language": "Go",
+      "topics": [
+        "cli",
+        "crdt",
+        "go",
+        "golang",
+        "markdown",
+        "remarkable",
+        "remarkable-tablet",
+        "rmscene",
+        "svg",
+        "zero-dependencies"
+      ],
+      "stack": [
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T21:40:20Z",
+      "createdAt": "2026-11-29T18:59:03Z",
+      "connectivity": "connected",
+      "x": -0.3722,
+      "y": -0.7613
+    },
+    {
+      "id": "repo_substrate_local",
+      "label": "substrate-local",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/substrate-local",
+      "homepage": "https://ghchinoy.github.io/substrate-local/",
+      "desc": "Zero-Kubernetes local Agent Substrate v1.0.0 Control API + atenet-router daemon backed by macOS Apple container and rootless Podman",
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T20:56:02Z",
+      "createdAt": "2026-11-25T22:21:17Z",
+      "connectivity": "connected",
+      "x": -0.3654,
+      "y": 0.278
+    },
+    {
+      "id": "repo_ax_experiments",
+      "label": "ax-experiments",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/ax-experiments",
+      "desc": "Agent experiments for Google ax / substrate",
+      "language": "Shell",
+      "topics": [
+        "agents",
+        "ax",
+        "substrate"
+      ],
+      "stack": [
+        "ai",
+        "shell"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T19:57:41Z",
+      "createdAt": "2026-10-31T21:44:19Z",
+      "connectivity": "connected",
+      "x": -0.0056,
+      "y": 0.6558
     },
     {
       "id": "repo_binder",
       "label": "binder",
-      "parent": "domain_mcp_agent_skills",
+      "parent": "domain_agents_mcp",
       "type": "repo",
       "url": "https://github.com/ghchinoy/binder",
       "homepage": "https://ghchinoy.github.io/binder/",
       "desc": "OKF ingestion and validation - cli, skills, mcp",
+      "stars": 2,
       "language": "Go",
       "topics": [
         "okf",
@@ -303,20 +382,530 @@
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-21T20:19:41Z",
+      "pushedAt": "2026-11-29T19:47:03Z",
       "createdAt": "2026-08-15T05:13:46Z",
-      "connectivity": "connected"
+      "connectivity": "connected",
+      "x": -0.5937,
+      "y": -0.1317
     },
     {
-      "id": "repo_scream_ui",
-      "label": "scream-ui",
-      "parent": "domain_voice_audio",
+      "id": "repo_ax_central",
+      "label": "ax-central",
+      "parent": "domain_agents_mcp",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/scream-ui",
-      "homepage": "https://ghchinoy.github.io/scream-ui/",
-      "desc": "Audio components for Lit",
+      "url": "https://github.com/ghchinoy/ax-central",
+      "desc": "A desktop app for AX agentic tasks and clusters",
+      "stars": 1,
       "language": "TypeScript",
       "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T19:44:17Z",
+      "createdAt": "2026-11-01T19:56:35Z",
+      "connectivity": "connected",
+      "x": 0.5569,
+      "y": -0.3917
+    },
+    {
+      "id": "repo_agent_skills",
+      "label": "agent-skills",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/agent-skills",
+      "homepage": "https://ghchinoy.github.io/agent-skills/",
+      "desc": "Agent skills",
+      "stars": 1,
+      "language": "JavaScript",
+      "stack": [
+        "ai",
+        "frontend",
+        "javascript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T19:09:13Z",
+      "createdAt": "2026-04-17T04:16:51Z",
+      "connectivity": "connected",
+      "x": 0.51,
+      "y": 0.1296
+    },
+    {
+      "id": "repo_okf_proto",
+      "label": "okf-proto",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/okf-proto",
+      "desc": "Bidirectional Open Knowledge Format (OKF) v0.3 \u003c-\u003e Protocol Buffers / Buf toolkit, Go SDK, and protoc-gen-okf plugin",
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "buf",
+        "go",
+        "okf",
+        "open-knowledge-format",
+        "protobuf",
+        "protoc-plugin"
+      ],
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T17:57:44Z",
+      "createdAt": "2026-10-17T18:45:58Z",
+      "connectivity": "connected",
+      "x": -0.4823,
+      "y": -0.3194
+    },
+    {
+      "id": "repo_okf_bundles",
+      "label": "okf-bundles",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/okf-bundles",
+      "desc": "Public-domain Open Knowledge Format (OKF) v0.3 reference bundles (7 domains, 233 concepts) with Spanner Graph projections, built and verified with binder",
+      "language": "HTML",
+      "topics": [
+        "ai-agents",
+        "knowledge-graph",
+        "okf",
+        "open-knowledge-format",
+        "public-domain",
+        "spanner"
+      ],
+      "stack": [
+        "html"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-29T16:03:13Z",
+      "createdAt": "2026-10-26T03:50:57Z",
+      "connectivity": "connected",
+      "x": 0.1893,
+      "y": -0.1194
+    },
+    {
+      "id": "repo_repotographer",
+      "label": "repotographer",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/repotographer",
+      "homepage": "https://ghchinoy.github.io/repotographer/",
+      "desc": "A concept map for your repositories",
+      "stars": 1,
+      "language": "JavaScript",
+      "stack": [
+        "frontend",
+        "javascript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-28T23:02:29Z",
+      "createdAt": "2026-08-22T17:42:45Z",
+      "connectivity": "connected",
+      "x": 0.5431,
+      "y": -0.6858
+    },
+    {
+      "id": "repo_iap_manager",
+      "label": "iap-manager",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/iap-manager",
+      "desc": "Manage your Cloud Run IAP Outside Org users via the web",
+      "language": "Python",
+      "topics": [
+        "cloud-run",
+        "fastapi",
+        "google-cloud",
+        "iap",
+        "identity-aware-proxy",
+        "react"
+      ],
+      "stack": [
+        "frontend",
+        "javascript",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-30T09:56:09Z",
+      "createdAt": "2026-09-24T22:18:39Z",
+      "connectivity": "connected",
+      "x": 0.1426,
+      "y": -0.446
+    },
+    {
+      "id": "repo_studio_scaffold",
+      "label": "studio-scaffold",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/studio-scaffold",
+      "desc": "Mesop app scaffold for studio apps",
+      "stars": 11,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-28T20:57:31Z",
+      "createdAt": "2024-12-17T04:27:01Z",
+      "connectivity": "connected",
+      "x": 0.626,
+      "y": 0.0321
+    },
+    {
+      "id": "repo_beads_run",
+      "label": "beads-run",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/beads-run",
+      "desc": "A federated beads viewer and service",
+      "language": "TypeScript",
+      "topics": [
+        "beads",
+        "cloud-run",
+        "cytoscape",
+        "dolt",
+        "golang",
+        "google-cloud-storage",
+        "iap",
+        "issue-tracker",
+        "lit",
+        "mcp"
+      ],
+      "stack": [
+        "ai",
+        "frontend",
+        "go",
+        "javascript",
+        "mcp",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-28T20:44:46Z",
+      "createdAt": "2026-05-18T23:20:33Z",
+      "connectivity": "connected",
+      "x": 0.1209,
+      "y": -0.3775
+    },
+    {
+      "id": "repo_ax_images",
+      "label": "ax-images",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/ax-images",
+      "desc": "Multi-arch task images for AX: Genkit Go runner, DiffusionGemma (dgem) System-1 router, Antigravity (agy) + dgem safety gate, and multi-agent swarm workers",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-25T21:19:23Z",
+      "createdAt": "2026-11-08T22:13:30Z",
+      "connectivity": "connected",
+      "x": -0.3425,
+      "y": 0.6214
+    },
+    {
+      "id": "repo_omi_pixel",
+      "label": "omi-pixel",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/omi-pixel",
+      "desc": "Omi for Pixel with Gemini 3.5 Transcribe",
+      "stars": 1,
+      "language": "Dart",
+      "stack": [
+        "ai",
+        "dart"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-25T16:55:44Z",
+      "createdAt": "2026-08-29T23:16:21Z",
+      "connectivity": "connected",
+      "x": 0.2011,
+      "y": 0.8183
+    },
+    {
+      "id": "repo_eldamoapi",
+      "label": "eldamoapi",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/eldamoapi",
+      "homepage": "https://www.mithlond.com/agenttools/",
+      "desc": "Agent tools for Eldamo Tolkien Language Lexicon (Paul Strack, eldamo.org)",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T23:09:09Z",
+      "createdAt": "2015-07-25T15:30:14Z",
+      "connectivity": "connected",
+      "x": -0.3927,
+      "y": 0.2305
+    },
+    {
+      "id": "repo_drivectl",
+      "label": "drivectl",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/drivectl",
+      "homepage": "https://ghchinoy.github.io/drivectl/",
+      "desc": "Command-line tool for Google Drive",
+      "stars": 4,
+      "language": "Go",
+      "stack": [
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T23:00:57Z",
+      "createdAt": "2025-08-10T20:12:32Z",
+      "connectivity": "connected",
+      "x": -1,
+      "y": -0.7787
+    },
+    {
+      "id": "repo_a2acli",
+      "label": "a2acli",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/a2acli",
+      "homepage": "https://ghchinoy.github.io/a2acli/",
+      "desc": "A2A command-line tool",
+      "stars": 5,
+      "language": "Go",
+      "stack": [
+        "a2a",
+        "ai",
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T20:52:03Z",
+      "createdAt": "2026-02-20T20:54:44Z",
+      "connectivity": "connected",
+      "x": -0.7294,
+      "y": -0.1848
+    },
+    {
+      "id": "repo_mcp_server_go_template",
+      "label": "mcp-server-go-template",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mcp-server-go-template",
+      "homepage": "https://ghchinoy.github.io/mcp-server-go-template/",
+      "desc": "A template for a secure MCP server in Go, with an agent skill to assist",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go",
+        "mcp"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T20:27:56Z",
+      "createdAt": "2026-08-23T22:15:41Z",
+      "connectivity": "connected",
+      "x": -0.6332,
+      "y": 0.3601
+    },
+    {
+      "id": "repo_livebridge_examples",
+      "label": "livebridge-examples",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/livebridge-examples",
+      "desc": "Quick start with Gemini Live and livebridge",
+      "language": "Shell",
+      "stack": [
+        "ai",
+        "shell"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T18:21:14Z",
+      "createdAt": "2026-11-15T21:32:43Z",
+      "connectivity": "connected",
+      "x": 0.1582,
+      "y": 0.8256
+    },
+    {
+      "id": "repo_livebridge",
+      "label": "livebridge",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/livebridge",
+      "desc": "Gemini Live agents, ready to build",
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T17:37:29Z",
+      "createdAt": "2026-11-15T18:15:40Z",
+      "connectivity": "connected",
+      "x": -0.2651,
+      "y": 0.7756
+    },
+    {
+      "id": "repo_lustrous_lit",
+      "label": "lustrous-lit",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/lustrous-lit",
+      "homepage": "https://ghchinoy.github.io/lustrous-lit/",
+      "desc": "Lustrous Design System for Lit",
+      "language": "TypeScript",
+      "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T06:28:32Z",
+      "createdAt": "2026-11-15T00:36:42Z",
+      "connectivity": "connected",
+      "x": 0.7947,
+      "y": -0.7376
+    },
+    {
+      "id": "repo_montage",
+      "label": "montage",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/montage",
+      "homepage": "https://ghchinoy.github.io/montage/",
+      "desc": "Develop skills from any repo. Even Rocky had a montage.",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-24T01:54:31Z",
+      "createdAt": "2026-09-05T02:04:02Z",
+      "connectivity": "connected",
+      "x": -0.1125,
+      "y": -0.0296
+    },
+    {
+      "id": "repo_homectl",
+      "label": "homectl",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/homectl",
+      "homepage": "https://ghchinoy.github.io/homectl/",
+      "desc": "Go-powered local smart home hub and Agent Plugins (MCP + Skills) for Lutron Caséta, Sonos, Google Cast, and RTSP security cameras",
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "agent-plugin",
+        "bubbletea",
+        "golang",
+        "lutron",
+        "mcp",
+        "model-context-protocol",
+        "opencode",
+        "smart-home",
+        "sonos",
+        "starlight"
+      ],
+      "stack": [
+        "ai",
+        "cli",
+        "go",
+        "mcp"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-22T15:53:25Z",
+      "createdAt": "2025-12-28T15:34:18Z",
+      "connectivity": "connected",
+      "x": -0.5265,
+      "y": 0.0705
+    },
+    {
+      "id": "repo_httpserver",
+      "label": "httpserver",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/httpserver",
+      "desc": "simple golang httpserver",
+      "stars": 3,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-22T05:53:18Z",
+      "createdAt": "2015-03-13T15:46:17Z",
+      "connectivity": "connected",
+      "x": -0.5508,
+      "y": -0.4282
+    },
+    {
+      "id": "repo_steamer",
+      "label": "steamer",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/steamer",
+      "desc": "a Porkbun domain management command-line tool  🐷✨",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-22T03:19:58Z",
+      "createdAt": "2026-01-14T21:44:09Z",
+      "connectivity": "connected",
+      "x": -0.4827,
+      "y": -0.6173
+    },
+    {
+      "id": "repo_take3bounce",
+      "label": "take3bounce",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/take3bounce",
+      "homepage": "https://take3bounce.app/",
+      "desc": "Take 3 on the bounce gives three expressive voice readings - experience Gemini 3.1 Flash TTS and experiment with speech expressivity, pacing and delivery.",
+      "stars": 15,
+      "language": "TypeScript",
+      "topics": [
+        "gemini",
+        "gemini-tts",
+        "gemini-3-flash-tts",
+        "google-cloud"
+      ],
+      "stack": [
+        "ai",
         "audio",
         "frontend",
         "javascript",
@@ -324,21 +913,146 @@
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-20T02:38:57Z",
-      "createdAt": "2026-02-13T15:58:44Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-11-15T16:54:25Z",
+      "createdAt": "2026-04-08T06:02:21Z",
+      "connectivity": "connected",
+      "x": 0.4896,
+      "y": 0.4128
     },
     {
-      "id": "repo_agentskills",
-      "label": "agentskills",
-      "parent": "domain_mcp_agent_skills",
+      "id": "repo_SonosFlow",
+      "label": "SonosFlow",
+      "parent": "domain_agents_mcp",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/agentskills",
-      "desc": "Turn your agent rules into skills.",
+      "url": "https://github.com/ghchinoy/SonosFlow",
+      "homepage": "https://ghchinoy.github.io/SonosFlow/",
+      "desc": "Sonos MacOS swift app using the homectl sonos MCP",
+      "stars": 2,
+      "language": "Swift",
+      "topics": [
+        "macos",
+        "mcp",
+        "sonos",
+        "swift",
+        "swiftui"
+      ],
+      "stack": [
+        "ai",
+        "mcp",
+        "swift"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-14T22:49:31Z",
+      "createdAt": "2026-09-06T20:14:31Z",
+      "connectivity": "connected",
+      "x": 0.279,
+      "y": 0.036
+    },
+    {
+      "id": "repo_credentio_contributions",
+      "label": "credentio-contributions",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/credentio-contributions",
+      "homepage": "https://ghchinoy.github.io/credentio-contributions/",
+      "desc": "Language bindings for Google's Credentio C2PA Content Credentials transparency tools",
+      "stars": 2,
+      "language": "TypeScript",
+      "topics": [
+        "c2pa",
+        "credentio",
+        "go",
+        "python",
+        "swift"
+      ],
+      "stack": [
+        "frontend",
+        "go",
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-14T22:44:19Z",
+      "createdAt": "2026-08-22T18:09:42Z",
+      "connectivity": "connected",
+      "x": 0.089,
+      "y": -0.5321
+    },
+    {
+      "id": "repo_share_with",
+      "label": "share-with",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/share-with",
+      "homepage": "https://ghchinoy.github.io/share-with/",
+      "desc": "share Workspace assets with users, default reader and silently",
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-13T15:55:09Z",
+      "createdAt": "2026-11-11T23:42:30Z",
+      "connectivity": "connected",
+      "x": -0.3728,
+      "y": -0.3645
+    },
+    {
+      "id": "repo_yt_cli",
+      "label": "yt-cli",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/yt-cli",
+      "homepage": "https://ghchinoy.github.io/yt-cli/",
+      "desc": "YouTube command-line, agent + human ready",
+      "stars": 16,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-13T15:11:19Z",
+      "createdAt": "2026-03-30T20:28:42Z",
+      "connectivity": "connected",
+      "x": -0.5241,
+      "y": -0.026
+    },
+    {
+      "id": "repo_mizan_templates",
+      "label": "mizan-templates",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mizan-templates",
+      "desc": "Evaluation templates repository",
       "stars": 1,
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-11-13T02:47:06Z",
+      "createdAt": "2026-08-09T15:04:08Z",
+      "connectivity": "connected",
+      "x": 0.3992,
+      "y": 0.4341
+    },
+    {
+      "id": "repo_mizan",
+      "label": "mizan",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mizan",
+      "homepage": "https://ghchinoy.github.io/mizan/",
+      "desc": "A system of measurements and balances based on the Google Cloud Gen AI Evaluation SDK",
+      "stars": 3,
       "language": "Go",
       "topics": [
-        "skills"
+        "evals",
+        "genai-evaluation"
       ],
       "stack": [
         "ai",
@@ -346,28 +1060,11 @@
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-22T17:48:13Z",
-      "createdAt": "2026-06-12T04:09:47Z",
-      "connectivity": "connected"
-    },
-    {
-      "id": "repo_editorial_look",
-      "label": "editorial-look",
-      "parent": "domain_genai_apps_tooling",
-      "type": "repo",
-      "url": "https://github.com/ghchinoy/editorial-look",
-      "desc": "Google Generative AI powered editorial looks",
-      "stars": 1,
-      "language": "Dart",
-      "stack": [
-        "dart",
-        "go"
-      ],
-      "status": "active",
-      "source": "auto",
-      "pushedAt": "2026-08-19T04:38:55Z",
-      "createdAt": "2025-08-16T20:38:25Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-11-13T02:47:03Z",
+      "createdAt": "2026-08-07T22:22:48Z",
+      "connectivity": "connected",
+      "x": -0.2865,
+      "y": 0.3889
     },
     {
       "id": "repo_moonshine_go",
@@ -375,7 +1072,9 @@
       "parent": "domain_voice_audio",
       "type": "repo",
       "url": "https://github.com/ghchinoy/moonshine-go",
+      "homepage": "https://ghchinoy.github.io/moonshine-go/",
       "desc": "Build voice agents in Go with Moonshine Voice - a Go client, cli, and bindings for the Moonshine Voice library ",
+      "stars": 1,
       "language": "Go",
       "topics": [
         "go",
@@ -385,16 +1084,17 @@
         "voice-assistant"
       ],
       "stack": [
-        "ai",
         "audio",
         "cli",
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-15T19:32:56Z",
+      "pushedAt": "2026-11-07T21:58:10Z",
       "createdAt": "2026-07-13T02:23:21Z",
-      "connectivity": "connected"
+      "connectivity": "connected",
+      "x": -0.3834,
+      "y": -0.026
     },
     {
       "id": "repo_moonshine_rs",
@@ -403,6 +1103,7 @@
       "type": "repo",
       "url": "https://github.com/ghchinoy/moonshine-rs",
       "desc": "Idiomatic Rust bindings for Moonshine Voice STT — static-linked, on-device transcription with built-in MP3/WAV/FLAC decoding.",
+      "stars": 2,
       "language": "Rust",
       "topics": [
         "moonshine",
@@ -417,103 +1118,166 @@
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-14T04:34:16Z",
+      "pushedAt": "2026-11-07T20:19:21Z",
       "createdAt": "2026-07-25T18:21:11Z",
-      "connectivity": "connected"
+      "connectivity": "connected",
+      "x": 0.2977,
+      "y": -0.139
     },
     {
-      "id": "repo_take3bounce",
-      "label": "take3bounce",
-      "parent": "domain_voice_audio",
+      "id": "repo_docs_latex_addon",
+      "label": "docs-latex-addon",
+      "parent": "domain_cloud_systems_tools",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/take3bounce",
-      "homepage": "https://take3bounce.app/",
-      "desc": "Take 3 on the bounce gives three expressive voice readings - experience Gemini 3.1 Flash TTS and experiment with speech expressivity, pacing and delivery.",
-      "stars": 14,
-      "language": "TypeScript",
+      "url": "https://github.com/ghchinoy/docs-latex-addon",
+      "desc": "Convert LaTeX natively - render Markdown LaTeX/Math in Google Docs via an Add On",
+      "stars": 1,
+      "language": "JavaScript",
       "topics": [
-        "gemini",
-        "gemini-tts",
-        "gemini-3-flash-tts",
-        "google-cloud"
+        "docs",
+        "google-apps-script",
+        "google-docs",
+        "latex",
+        "markdown",
+        "math"
       ],
       "stack": [
-        "ai",
-        "audio",
         "frontend",
-        "go",
-        "javascript",
-        "typescript"
+        "javascript"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-14T03:04:53Z",
-      "createdAt": "2026-04-08T06:02:21Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-11-07T18:25:00Z",
+      "createdAt": "2026-09-19T16:18:11Z",
+      "connectivity": "connected",
+      "x": 0.3404,
+      "y": -0.7605
+    },
+    {
+      "id": "repo_dgem",
+      "label": "dgem",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/dgem",
+      "homepage": "https://github.com/GoogleCloudPlatform/dgem",
+      "desc": "[MOVED to github.com/GoogleCloudPlatform/dgem] ...",
+      "stars": 10,
+      "language": "Go",
+      "topics": [
+        "diffusion-models",
+        "diffusiongemma",
+        "evaluation",
+        "go",
+        "golang"
+      ],
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-31T17:52:44Z",
+      "createdAt": "2026-09-19T18:18:33Z",
+      "connectivity": "connected",
+      "x": -0.4042,
+      "y": 0.1903
     },
     {
       "id": "repo_banana_weather",
       "label": "banana-weather",
-      "parent": "domain_genai_apps_tooling",
+      "parent": "domain_genai_multimodal",
       "type": "repo",
       "url": "https://github.com/ghchinoy/banana-weather",
       "desc": "Banana Weather: AI-Powered Atmospheric Art",
-      "stars": 91,
+      "stars": 94,
       "language": "Go",
       "stack": [
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-14T01:54:44Z",
+      "pushedAt": "2026-10-30T23:49:04Z",
       "createdAt": "2025-11-28T19:42:40Z",
-      "connectivity": "connected"
+      "connectivity": "connected",
+      "x": -0.3117,
+      "y": 0.2903
     },
     {
-      "id": "repo_cloud_interactions_go",
-      "label": "cloud-interactions-go",
-      "parent": "domain_genai_apps_tooling",
+      "id": "repo_gemini_agentic_video_go",
+      "label": "gemini-agentic-video-go",
+      "parent": "domain_genai_multimodal",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/cloud-interactions-go",
-      "desc": "Google GenAI Interactions Go SDK - unofficial",
+      "url": "https://github.com/ghchinoy/gemini-agentic-video-go",
+      "desc": "Agentic video analysis with Gemini ... in Go!",
+      "stars": 2,
       "language": "Go",
+      "topics": [
+        "gemini",
+        "gemini-multimodal",
+        "gemini-video",
+        "go",
+        "golang"
+      ],
       "stack": [
         "ai",
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-10T23:05:51Z",
-      "createdAt": "2026-05-27T03:49:33Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-10-29T21:03:18Z",
+      "createdAt": "2026-09-02T01:50:46Z",
+      "connectivity": "connected",
+      "x": -0.3912,
+      "y": 0.7094
     },
     {
-      "id": "repo_riptide",
-      "label": "riptide",
-      "parent": "domain_genai_apps_tooling",
+      "id": "repo_media_browser_app",
+      "label": "media_browser_app",
+      "parent": "domain_cloud_systems_tools",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/riptide",
-      "desc": "Surf the web with confidence - a Gemini Computer Use example",
+      "url": "https://github.com/ghchinoy/media_browser_app",
+      "desc": "A desktop media browser",
       "stars": 1,
-      "language": "Go",
+      "language": "HTML",
       "stack": [
-        "ai",
-        "go"
+        "html"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-08T23:52:40Z",
-      "createdAt": "2025-12-16T01:25:49Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-10-25T02:02:51Z",
+      "createdAt": "2025-06-01T19:09:16Z",
+      "connectivity": "connected",
+      "x": 0.4719,
+      "y": -0.4585
+    },
+    {
+      "id": "repo_editorial_look",
+      "label": "editorial-look",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/editorial-look",
+      "desc": "Google Generative AI powered editorial looks",
+      "stars": 2,
+      "language": "Dart",
+      "stack": [
+        "dart"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-25T02:02:50Z",
+      "createdAt": "2025-08-16T20:38:25Z",
+      "connectivity": "connected",
+      "x": 0.1372,
+      "y": 0.358
     },
     {
       "id": "repo_spark_agent_tools",
       "label": "spark-agent-tools",
-      "parent": "domain_mcp_agent_skills",
+      "parent": "domain_agents_mcp",
       "type": "repo",
       "url": "https://github.com/ghchinoy/spark-agent-tools",
-      "homepage": "https://github.com/ghchinoy/spark-agent-tools",
+      "homepage": "https://github.com/ghchinoy/spark-agent-tools/blob/main/docs/blog-post.md",
       "desc": "Hello-world MCP servers for Gemini Spark: full OAuth 2.1 scaffolding (RFC 9728 + 8414 + 7591 + 7636 PKCE) in self-contained Go binaries, deployable to Cloud Run in one command.",
+      "stars": 3,
       "language": "Go",
       "topics": [
         "cloud-run",
@@ -532,384 +1296,4457 @@
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-08T18:47:19Z",
+      "pushedAt": "2026-10-23T02:44:07Z",
       "createdAt": "2026-07-02T05:48:08Z",
-      "connectivity": "connected"
+      "connectivity": "connected",
+      "x": -0.4856,
+      "y": 0.2298
     },
     {
-      "id": "repo_a2a_cli",
-      "label": "a2a-cli",
-      "parent": "domain_agent_protocols",
+      "id": "repo_riptide",
+      "label": "riptide",
+      "parent": "domain_genai_multimodal",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/a2a-cli",
-      "desc": "a terminal client for the Agent2Agent (A2A) Protocol",
+      "url": "https://github.com/ghchinoy/riptide",
+      "desc": "Surf the web with confidence - a Gemini Computer Use example",
       "stars": 1,
       "language": "Go",
-      "topics": [
-        "a2a",
-        "a2a-cli",
-        "a2a-client",
-        "cli"
-      ],
       "stack": [
-        "a2a",
         "ai",
-        "cli",
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-07T22:50:40Z",
-      "createdAt": "2026-08-07T12:50:53Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-10-23T02:02:39Z",
+      "createdAt": "2025-12-16T01:25:49Z",
+      "connectivity": "connected",
+      "x": -0.2164,
+      "y": 0.3147
+    },
+    {
+      "id": "repo_pixie_anim",
+      "label": "pixie-anim",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/pixie-anim",
+      "homepage": "https://ghchinoy.github.io/pixie-anim/",
+      "desc": "High-performance animation compression library written in Rust.",
+      "stars": 6,
+      "language": "Rust",
+      "stack": [
+        "rust"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T02:02:34Z",
+      "createdAt": "2025-12-31T00:33:50Z",
+      "connectivity": "connected",
+      "x": 0.2868,
+      "y": -0.2553
+    },
+    {
+      "id": "repo_eldamo_app",
+      "label": "eldamo-app",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/eldamo-app",
+      "desc": "A desktop dictionary and semantic concept search engine for J.R.R. Tolkien's constructed languages",
+      "stars": 1,
+      "language": "TypeScript",
+      "topics": [
+        "desktop-app",
+        "tolkien",
+        "eldamo"
+      ],
+      "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T02:02:12Z",
+      "createdAt": "2026-07-25T22:54:33Z",
+      "connectivity": "connected",
+      "x": 0.5176,
+      "y": -0.4617
+    },
+    {
+      "id": "repo_audio_tools_for_agents",
+      "label": "audio-tools-for-agents",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/audio-tools-for-agents",
+      "homepage": "https://ghchinoy.github.io/audio-tools-for-agents/",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "audio",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T02:02:07Z",
+      "createdAt": "2026-09-04T21:30:48Z",
+      "connectivity": "connected",
+      "x": 0.563,
+      "y": 0.4711
+    },
+    {
+      "id": "repo_agentskills",
+      "label": "agentskills",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/agentskills",
+      "desc": "Turn your agent rules into skills.",
+      "stars": 2,
+      "language": "JavaScript",
+      "topics": [
+        "skills"
+      ],
+      "stack": [
+        "ai",
+        "frontend",
+        "javascript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T02:02:00Z",
+      "createdAt": "2026-06-12T04:09:47Z",
+      "connectivity": "connected",
+      "x": 0.4661,
+      "y": -0.1255
     },
     {
       "id": "repo_pandemonium",
       "label": "pandemonium",
-      "parent": "domain_agent_protocols",
+      "parent": "domain_agents_mcp",
       "type": "repo",
       "url": "https://github.com/ghchinoy/pandemonium",
       "desc": "An updated Go port of GDM's Concordia",
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "agents",
+        "deepmind",
+        "go",
+        "golang"
+      ],
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T01:55:57Z",
+      "createdAt": "2026-02-04T23:14:33Z",
+      "connectivity": "connected",
+      "x": -0.4206,
+      "y": 0.3716
+    },
+    {
+      "id": "repo_morphlab",
+      "label": "morphlab",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/morphlab",
+      "desc": "Morph your SVGs with Gemini",
+      "stars": 1,
+      "language": "TypeScript",
+      "stack": [
+        "ai",
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T01:55:54Z",
+      "createdAt": "2026-02-22T19:43:07Z",
+      "connectivity": "connected",
+      "x": 0.6422,
+      "y": 0.0316
+    },
+    {
+      "id": "repo_mattey_banana",
+      "label": "mattey-banana",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mattey-banana",
+      "homepage": "https://ghchinoy.github.io/mattey-banana/",
+      "desc": "Create vectors from images",
+      "stars": 1,
+      "language": "TypeScript",
+      "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T01:55:51Z",
+      "createdAt": "2026-02-08T02:57:34Z",
+      "connectivity": "connected",
+      "x": 0.6847,
+      "y": -0.4485
+    },
+    {
+      "id": "repo_docstats",
+      "label": "docstats",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/docstats",
+      "homepage": "https://ghchinoy.github.io/docstats/",
+      "desc": "Readability assessment API and MCP Server",
+      "stars": 2,
+      "language": "Python",
+      "stack": [
+        "ai",
+        "mcp",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-23T01:38:58Z",
+      "createdAt": "2025-06-06T00:35:31Z",
+      "connectivity": "connected",
+      "x": 0.1551,
+      "y": 0.3211
+    },
+    {
+      "id": "repo_credentialctl",
+      "label": "credentialctl",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/credentialctl",
+      "homepage": "https://ghchinoy.github.io/credentialctl/",
+      "desc": "A rich command-line TUI to inspect C2PA provenance on folders of assets or individual assets, written in Go",
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "c2pa",
+        "command-line",
+        "go"
+      ],
+      "stack": [
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-22T23:43:59Z",
+      "createdAt": "2026-08-23T17:09:58Z",
+      "connectivity": "connected",
+      "x": -0.6542,
+      "y": -0.6356
+    },
+    {
+      "id": "repo_credentio_validator_web",
+      "label": "credentio-validator-web",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/credentio-validator-web",
+      "stars": 1,
+      "language": "TypeScript",
+      "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-22T23:42:20Z",
+      "createdAt": "2026-08-30T23:39:33Z",
+      "connectivity": "connected",
+      "x": 0.6548,
+      "y": -0.9385
+    },
+    {
+      "id": "repo_localmgr",
+      "label": "localmgr",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/localmgr",
+      "desc": "Run and manage local models easily - a native GUI for existing tools",
+      "stars": 2,
+      "language": "Swift",
+      "stack": [
+        "swift"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-20T22:21:34Z",
+      "createdAt": "2026-07-03T14:56:33Z",
+      "connectivity": "connected",
+      "x": 0.1756,
+      "y": -0.2603
+    },
+    {
+      "id": "repo_cloud_interactions_go",
+      "label": "cloud-interactions-go",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/cloud-interactions-go",
+      "desc": "Google GenAI Interactions Go SDK - unofficial",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-10-18T14:55:52Z",
+      "createdAt": "2026-05-27T03:49:33Z",
+      "connectivity": "connected",
+      "x": -0.6898,
+      "y": 0.3318
+    },
+    {
+      "id": "repo_a2a_experiments",
+      "label": "a2a-experiments",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/a2a-experiments",
+      "desc": "Agent 2 Agent (A2A) with the Gemini Interactions API",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "a2a",
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-29T13:08:31Z",
+      "createdAt": "2026-01-25T19:07:23Z",
+      "connectivity": "connected",
+      "x": -0.3346,
+      "y": 0.7404
+    },
+    {
+      "id": "repo_griffintts",
+      "label": "griffintts",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/griffintts",
+      "desc": "The TTS system for Jibo",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "audio",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-28T14:53:38Z",
+      "createdAt": "2026-07-05T17:15:16Z",
+      "connectivity": "connected",
+      "x": -0.1233,
+      "y": 0.0681
+    },
+    {
+      "id": "repo_kokoro_rs",
+      "label": "kokoro-rs",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/kokoro-rs",
+      "desc": "Kokoro TTS command-line tool, in Rust",
+      "stars": 6,
+      "language": "Rust",
+      "stack": [
+        "audio",
+        "cli",
+        "rust"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-28T13:03:44Z",
+      "createdAt": "2026-04-11T21:03:13Z",
+      "connectivity": "connected",
+      "x": 0.0298,
+      "y": -0.3775
+    },
+    {
+      "id": "repo_gemma4_tuning",
+      "label": "gemma4-tuning",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/gemma4-tuning",
+      "stars": 3,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-27T15:25:14Z",
+      "createdAt": "2026-04-10T23:45:10Z",
+      "connectivity": "connected",
+      "x": 0.537,
+      "y": 0.5797
+    },
+    {
+      "id": "repo_flutter_edge",
+      "label": "flutter-edge",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/flutter-edge",
+      "stars": 1,
+      "language": "Dart",
+      "stack": [
+        "dart"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-19T21:10:30Z",
+      "createdAt": "2026-09-19T21:07:56Z",
+      "connectivity": "connected",
+      "x": 0.3523,
+      "y": -0.0751
+    },
+    {
+      "id": "repo_LyriaFlow",
+      "label": "LyriaFlow",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/LyriaFlow",
+      "desc": "Continual play royalty free tracks with Lyria",
+      "stars": 1,
+      "language": "Swift",
+      "stack": [
+        "swift"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-09-01T04:40:48Z",
+      "createdAt": "2026-08-29T23:00:54Z",
+      "connectivity": "connected",
+      "x": 0.4788,
+      "y": -0.1117
+    },
+    {
+      "id": "repo_ai_paper_reproductions",
+      "label": "ai-paper-reproductions",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/ai-paper-reproductions",
+      "desc": "Reproductions of various AI paper techniques",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-08-31T01:26:11Z",
+      "createdAt": "2026-08-30T01:58:31Z",
+      "connectivity": "connected",
+      "x": 0.4659,
+      "y": 0.5928
+    },
+    {
+      "id": "repo_watcher",
+      "label": "watcher",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/watcher",
+      "desc": "agent task desktop app",
+      "stars": 3,
+      "language": "Dart",
+      "stack": [
+        "ai",
+        "dart"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-07-28T18:41:10Z",
+      "createdAt": "2026-03-08T19:53:47Z",
+      "connectivity": "connected",
+      "x": 0.2058,
+      "y": 0.4191
+    },
+    {
+      "id": "repo_jibotool",
+      "label": "jibotool",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/jibotool",
+      "desc": "Go cli for unlocking Jibo",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "cli",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-07-26T20:03:40Z",
+      "createdAt": "2026-07-05T17:14:29Z",
+      "connectivity": "connected",
+      "x": -0.7352,
+      "y": -0.4274
+    },
+    {
+      "id": "repo_gemma_stt",
+      "label": "gemma-stt",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/gemma-stt",
+      "desc": "Gemma 4 STT cli",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "ai",
+        "audio",
+        "cli",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-07-15T02:27:40Z",
+      "createdAt": "2026-07-13T05:23:48Z",
+      "connectivity": "connected",
+      "x": 0.1945,
+      "y": 0.4416
+    },
+    {
+      "id": "repo_jiborelay",
+      "label": "jiborelay",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/jiborelay",
+      "desc": "Jibo communication relay, TCP, any protocol.",
+      "stars": 1,
       "language": "Go",
       "stack": [
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-05T05:57:30Z",
-      "createdAt": "2026-02-04T23:14:33Z",
-      "connectivity": "connected"
+      "pushedAt": "2026-07-10T03:24:28Z",
+      "createdAt": "2026-07-08T04:49:11Z",
+      "connectivity": "connected",
+      "x": -0.4262,
+      "y": 0.1
     },
     {
-      "id": "repo_a2acli",
-      "label": "a2acli",
-      "parent": "domain_agent_protocols",
+      "id": "repo_fishaudio",
+      "label": "fishaudio",
+      "parent": "domain_voice_audio",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/a2acli",
-      "desc": "A2A command-line tool",
-      "stars": 4,
+      "url": "https://github.com/ghchinoy/fishaudio",
+      "desc": "Fishaudio S2 MLX client",
+      "stars": 2,
+      "language": "Python",
+      "stack": [
+        "ai",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-07-06T00:36:59Z",
+      "createdAt": "2026-07-06T00:29:19Z",
+      "connectivity": "connected",
+      "x": 0.3779,
+      "y": 0.612
+    },
+    {
+      "id": "repo_magenta_player",
+      "label": "magenta-player",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/magenta-player",
+      "desc": "Experiments with DeepMind's Magenta RealTime2",
+      "stars": 1,
+      "language": "Swift",
+      "stack": [
+        "swift"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-07-03T02:27:00Z",
+      "createdAt": "2026-07-02T22:20:30Z",
+      "connectivity": "connected",
+      "x": 0.4324,
+      "y": 0.4122
+    },
+    {
+      "id": "repo_magnifica_epub",
+      "label": "magnifica-epub",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/magnifica-epub",
+      "desc": "HTML-to-epub",
+      "stars": 1,
       "language": "Go",
       "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-06-22T16:12:24Z",
+      "createdAt": "2026-06-22T15:49:27Z",
+      "connectivity": "connected",
+      "x": -0.1734,
+      "y": -0.6041
+    },
+    {
+      "id": "repo_pdf2epub",
+      "label": "pdf2epub",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/pdf2epub",
+      "desc": "Convert PDF files to epub for your ereader",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-06-22T06:36:24Z",
+      "createdAt": "2026-06-22T01:41:28Z",
+      "connectivity": "connected",
+      "x": 0.4509,
+      "y": -0.4819
+    },
+    {
+      "id": "repo_misotts_mlx",
+      "label": "misotts-mlx",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/misotts-mlx",
+      "desc": "MisoTTS on MacOS MLX",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "ai",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-06-15T00:03:23Z",
+      "createdAt": "2026-06-14T17:30:11Z",
+      "connectivity": "connected",
+      "x": 0.5241,
+      "y": 0.6789
+    },
+    {
+      "id": "repo_screener",
+      "label": "screener",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/screener",
+      "desc": "Screen your videos with a Swift desktop app",
+      "stars": 2,
+      "language": "Swift",
+      "stack": [
+        "swift"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-05-23T05:51:56Z",
+      "createdAt": "2026-05-17T18:17:55Z",
+      "connectivity": "connected",
+      "x": 0.4017,
+      "y": -0.3359
+    },
+    {
+      "id": "repo_pirate_weather",
+      "label": "pirate-weather",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/pirate-weather",
+      "desc": "Gemini's a pirate that knows the weather",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-04-29T04:27:14Z",
+      "createdAt": "2026-04-29T00:57:23Z",
+      "connectivity": "connected",
+      "x": -0.3011,
+      "y": 0.8643
+    },
+    {
+      "id": "repo_AudioVoxBench",
+      "label": "AudioVoxBench",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/AudioVoxBench",
+      "desc": "Benchmarking muiltimodal embeddings for audio search",
+      "stars": 1,
+      "language": "C",
+      "topics": [
+        "gemini-embedding-2",
+        "nano-banana-2",
+        "lyria-3"
+      ],
+      "stack": [
+        "ai",
+        "audio",
+        "c"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-04-09T18:31:55Z",
+      "createdAt": "2026-04-04T21:40:56Z",
+      "connectivity": "connected",
+      "x": 0.3811,
+      "y": 0.6825
+    },
+    {
+      "id": "repo_cloud_status",
+      "label": "cloud-status",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/cloud-status",
+      "desc": "Google Cloud Service Health cli and MCP server",
+      "stars": 2,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "cli",
+        "go",
+        "mcp"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-03-29T03:45:49Z",
+      "createdAt": "2025-08-27T17:27:18Z",
+      "connectivity": "connected",
+      "x": -0.8561,
+      "y": -0.0202
+    },
+    {
+      "id": "repo_apikeyscan",
+      "label": "apikeyscan",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/apikeyscan",
+      "desc": "Review your Google Cloud API keys",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-03-17T02:03:37Z",
+      "createdAt": "2026-02-26T14:42:28Z",
+      "connectivity": "connected",
+      "x": -0.7012,
+      "y": -0.401
+    },
+    {
+      "id": "repo_gemini_on_rails",
+      "label": "gemini-on-rails",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/gemini-on-rails",
+      "desc": "minimal rails example with gemini",
+      "stars": 1,
+      "language": "Ruby",
+      "stack": [
+        "ai",
+        "ruby"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-02-27T15:07:01Z",
+      "createdAt": "2025-10-17T20:56:12Z",
+      "connectivity": "connected",
+      "x": 0.1437,
+      "y": 0.5644
+    },
+    {
+      "id": "repo_litflow",
+      "label": "litflow",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/litflow",
+      "homepage": "https://litflow.dev/",
+      "desc": "open source library for building node-based UI with Lit Web components, based on xyflow",
+      "stars": 3,
+      "language": "TypeScript",
+      "stack": [
+        "frontend",
+        "javascript",
+        "typescript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-02-14T15:23:40Z",
+      "createdAt": "2025-12-26T17:14:16Z",
+      "connectivity": "connected",
+      "x": 0.7837,
+      "y": -0.7464
+    },
+    {
+      "id": "repo_filterjson",
+      "label": "filterjson",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/filterjson",
+      "desc": "small service to filter json",
+      "stars": 1,
+      "language": "JavaScript",
+      "stack": [
+        "frontend",
+        "javascript"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2026-02-13T15:45:48Z",
+      "createdAt": "2018-07-18T04:35:16Z",
+      "connectivity": "connected",
+      "x": 0.5038,
+      "y": -0.8208
+    },
+    {
+      "id": "repo_dot_to_xyflow",
+      "label": "dot-to-xyflow",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/dot-to-xyflow",
+      "desc": "Graphviz dot files to xyflow JSON",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-12-30T17:47:17Z",
+      "createdAt": "2025-12-27T00:36:29Z",
+      "connectivity": "connected",
+      "x": -0.3423,
+      "y": -0.7892
+    },
+    {
+      "id": "repo_echo_storyteller",
+      "label": "echo-storyteller",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/echo-storyteller",
+      "desc": "Gemini TTS streaming Flutter storyteller reference app",
+      "stars": 9,
+      "language": "Dart",
+      "stack": [
+        "ai",
+        "audio",
+        "dart"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-12-02T04:24:04Z",
+      "createdAt": "2025-11-30T17:24:23Z",
+      "connectivity": "connected",
+      "x": 0.4018,
+      "y": 0.531
+    },
+    {
+      "id": "repo_adk_go_tutorial",
+      "label": "adk-go-tutorial",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/adk-go-tutorial",
+      "desc": "A tutorial repository for Google's Go Agent Development Kit",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-11-11T19:33:42Z",
+      "createdAt": "2025-11-11T00:06:09Z",
+      "connectivity": "connected",
+      "x": -0.4059,
+      "y": 0.3117
+    },
+    {
+      "id": "repo_learning_a2a",
+      "label": "learning-a2a",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/learning-a2a",
+      "desc": "Learning Agent2Agent - Go, JS, and Dart",
+      "stars": 1,
+      "language": "Dart",
+      "stack": [
         "a2a",
+        "ai",
+        "dart",
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-10-13T02:33:20Z",
+      "createdAt": "2025-10-12T20:13:31Z",
+      "connectivity": "connected",
+      "x": -0.005,
+      "y": 0.4569
+    },
+    {
+      "id": "repo_image_generation",
+      "label": "image-generation",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/image-generation",
+      "desc": "🍌 with Go",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-08-29T17:02:52Z",
+      "createdAt": "2025-08-29T16:42:04Z",
+      "connectivity": "connected",
+      "x": -0.3631,
+      "y": -0.1016
+    },
+    {
+      "id": "repo_calctl",
+      "label": "calctl",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/calctl",
+      "desc": "Google Calendar MCP server",
+      "stars": 2,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go",
+        "mcp"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-08-22T13:09:24Z",
+      "createdAt": "2025-08-20T05:40:52Z",
+      "connectivity": "connected",
+      "x": -0.7899,
+      "y": 0.0466
+    },
+    {
+      "id": "repo_youtubectl",
+      "label": "youtubectl",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/youtubectl",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-08-12T03:17:15Z",
+      "createdAt": "2025-08-07T00:57:38Z",
+      "connectivity": "connected",
+      "x": -0.6082,
+      "y": -0.4461
+    },
+    {
+      "id": "repo_mcp_google_drive",
+      "label": "mcp-google-drive",
+      "parent": "domain_agents_mcp",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mcp-google-drive",
+      "desc": "MCP servers for Google Drive (unofficial)",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "ai",
+        "go",
+        "mcp"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-07-11T23:10:51Z",
+      "createdAt": "2025-06-24T04:36:04Z",
+      "connectivity": "connected",
+      "x": -0.7067,
+      "y": 0.1618
+    },
+    {
+      "id": "repo_html2pdf",
+      "label": "html2pdf",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/html2pdf",
+      "desc": "given an html url, generate a pdf",
+      "stars": 1,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-07-09T05:36:32Z",
+      "createdAt": "2024-12-05T06:09:36Z",
+      "connectivity": "connected",
+      "x": -0.1848,
+      "y": -0.7917
+    },
+    {
+      "id": "repo_internet_clock",
+      "label": "internet-clock",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/internet-clock",
+      "desc": "web-based clock and internet radio player in Mesop with a minimalist design",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-06-29T19:44:19Z",
+      "createdAt": "2025-06-29T18:56:54Z",
+      "connectivity": "connected",
+      "x": 0.594,
+      "y": -0.0678
+    },
+    {
+      "id": "repo_gen",
+      "label": "gen",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/gen",
+      "desc": "generative AI from the command-line",
+      "stars": 5,
+      "language": "Go",
+      "topics": [
+        "gemini",
+        "generative-ai",
+        "google-cloud"
+      ],
+      "stack": [
         "ai",
         "cli",
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-05T03:25:54Z",
-      "createdAt": "2026-02-20T20:54:44Z",
-      "connectivity": "connected"
+      "pushedAt": "2025-06-19T03:12:51Z",
+      "createdAt": "2024-03-29T23:40:20Z",
+      "connectivity": "connected",
+      "x": -0.6967,
+      "y": 0.236
     },
     {
-      "id": "repo_a2a_experiments",
-      "label": "a2a-experiments",
-      "parent": "domain_agent_protocols",
+      "id": "repo_gemini_mcp",
+      "label": "gemini-mcp",
+      "parent": "domain_agents_mcp",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/a2a-experiments",
-      "desc": "Agent 2 Agent (A2A) with the Gemini Interactions API",
+      "url": "https://github.com/ghchinoy/gemini-mcp",
+      "desc": "Gemini with Veo, Imagen, and Lyria MCP Servers",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "ai",
+        "mcp",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-05-22T15:32:03Z",
+      "createdAt": "2025-05-22T04:11:57Z",
+      "connectivity": "connected",
+      "x": 0.1351,
+      "y": 1
+    },
+    {
+      "id": "repo_mesop_arena",
+      "label": "mesop-arena",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mesop-arena",
+      "desc": "Compare image generation models with Mesop arena",
+      "stars": 4,
+      "language": "Python",
+      "stack": [
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2025-04-09T14:22:17Z",
+      "createdAt": "2024-12-23T16:45:03Z",
+      "connectivity": "connected",
+      "x": 0.571,
+      "y": 0.5812
+    },
+    {
+      "id": "repo_drivetogcs",
+      "label": "drivetogcs",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/drivetogcs",
+      "desc": "Copy files from Drive to Google Cloud Storage",
+      "stars": 1,
       "language": "Go",
       "stack": [
-        "a2a",
-        "ai",
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-04T17:22:20Z",
-      "createdAt": "2026-01-25T19:07:23Z",
-      "connectivity": "connected"
+      "pushedAt": "2025-04-02T00:20:53Z",
+      "createdAt": "2025-03-22T20:24:02Z",
+      "connectivity": "connected",
+      "x": -0.7214,
+      "y": -0.4769
     },
     {
-      "id": "repo_eldamoapi",
-      "label": "eldamoapi",
-      "parent": "domain_mcp_agent_skills",
+      "id": "repo_gemini_websockets_proxy",
+      "label": "gemini-websockets-proxy",
+      "parent": "domain_agents_mcp",
       "type": "repo",
-      "url": "https://github.com/ghchinoy/eldamoapi",
-      "homepage": "https://www.mithlond.com/",
-      "desc": "Agent tools for Eldamo Tolkien Language Lexicon (Paul Strack, eldamo.org)",
-      "language": "Go",
+      "url": "https://github.com/ghchinoy/gemini-websockets-proxy",
+      "desc": "Gemini Multimodal Live proxy for various languages",
+      "stars": 4,
+      "language": "Python",
       "stack": [
         "ai",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2024-12-31T16:34:15Z",
+      "createdAt": "2024-12-28T16:31:38Z",
+      "connectivity": "connected",
+      "x": 0.2336,
+      "y": 0.8805
+    },
+    {
+      "id": "repo_gecko_agent",
+      "label": "gecko-agent",
+      "parent": "domain_genai_multimodal",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/gecko-agent",
+      "desc": "Implementation of the Gecko (arXiv:2404.16820 [cs.CV]) explainable multimodal evaluations",
+      "stars": 1,
+      "language": "Smarty",
+      "stack": [
+        "ai",
+        "smarty"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2024-12-12T06:38:52Z",
+      "createdAt": "2024-12-12T06:36:41Z",
+      "connectivity": "connected",
+      "x": 0.1784,
+      "y": 0.738
+    },
+    {
+      "id": "repo_soapgen_cli",
+      "label": "soapgen-cli",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/soapgen-cli",
+      "desc": "cli to generate request/responses from a wsdl",
+      "stars": 2,
+      "language": "Java",
+      "stack": [
+        "cli",
+        "java"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2024-10-04T09:54:44Z",
+      "createdAt": "2017-02-01T18:15:24Z",
+      "connectivity": "connected",
+      "x": -0.0975,
+      "y": -0.6676
+    },
+    {
+      "id": "repo_robotreadme_podcast",
+      "label": "robotreadme-podcast",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/robotreadme-podcast",
+      "desc": "robotread.me's podcast publishing process",
+      "stars": 1,
+      "language": "HTML",
+      "stack": [
+        "html"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2024-09-30T03:58:15Z",
+      "createdAt": "2024-09-29T22:26:20Z",
+      "connectivity": "connected",
+      "x": 0.5332,
+      "y": -0.259
+    },
+    {
+      "id": "repo_mesop_svg_icon",
+      "label": "mesop-svg-icon",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/mesop-svg-icon",
+      "desc": "SVG web component for Mesop",
+      "stars": 1,
+      "language": "Python",
+      "stack": [
+        "frontend",
+        "javascript",
+        "python"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2024-07-01T23:42:39Z",
+      "createdAt": "2024-06-29T18:56:00Z",
+      "connectivity": "connected",
+      "x": 0.7402,
+      "y": -0.4372
+    },
+    {
+      "id": "repo_openapi_from_grpc",
+      "label": "openapi-from-grpc",
+      "parent": "domain_cloud_systems_tools",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/openapi-from-grpc",
+      "desc": "gRPC service with autogenerated OpenAPI spec via gRPC Gateway for REST/HTTP",
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "grpc-gateway",
+        "openapi"
+      ],
+      "stack": [
         "go"
       ],
       "status": "active",
       "source": "auto",
-      "pushedAt": "2026-08-01T05:33:44Z",
-      "createdAt": "2015-07-25T15:30:14Z",
-      "connectivity": "connected"
+      "pushedAt": "2024-04-04T17:35:46Z",
+      "createdAt": "2024-03-15T04:19:58Z",
+      "connectivity": "connected",
+      "x": -0.504,
+      "y": -0.3378
+    },
+    {
+      "id": "repo_rss2mp3s",
+      "label": "rss2mp3s",
+      "parent": "domain_voice_audio",
+      "type": "repo",
+      "url": "https://github.com/ghchinoy/rss2mp3s",
+      "desc": "Download all of a podcasts mp3s from the RSS feed",
+      "stars": 7,
+      "language": "Go",
+      "stack": [
+        "go"
+      ],
+      "status": "active",
+      "source": "auto",
+      "pushedAt": "2023-12-11T00:21:49Z",
+      "createdAt": "2021-08-07T18:10:03Z",
+      "connectivity": "connected",
+      "x": -0.2614,
+      "y": -0.4075
     }
   ],
   "edges": [
     {
-      "id": "repo_docstats-\u003etech_mcp",
-      "source": "repo_docstats",
-      "target": "tech_mcp",
-      "label": "implements"
-    },
-    {
-      "id": "repo_docstats-\u003etech_python",
-      "source": "repo_docstats",
-      "target": "tech_python",
-      "label": "implements"
-    },
-    {
-      "id": "repo_docstats-\u003etech_typescript",
-      "source": "repo_docstats",
-      "target": "tech_typescript",
-      "label": "implements"
-    },
-    {
-      "id": "repo_agent_skills-\u003etech_ai",
-      "source": "repo_agent_skills",
+      "id": "repo_fabulae-\u003etech_ai",
+      "source": "repo_fabulae",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_agent_skills-\u003etech_typescript",
-      "source": "repo_agent_skills",
-      "target": "tech_typescript",
-      "label": "implements"
+      "id": "repo_fabulae-\u003etech_audio",
+      "source": "repo_fabulae",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_binder-\u003etech_mcp",
-      "source": "repo_binder",
-      "target": "tech_mcp",
-      "label": "implements"
-    },
-    {
-      "id": "repo_binder-\u003etech_ai",
-      "source": "repo_binder",
-      "target": "tech_ai",
-      "label": "implements"
-    },
-    {
-      "id": "repo_binder-\u003etech_cli",
-      "source": "repo_binder",
-      "target": "tech_cli",
-      "label": "implements"
-    },
-    {
-      "id": "repo_binder-\u003etech_go",
-      "source": "repo_binder",
+      "id": "repo_fabulae-\u003etech_go",
+      "source": "repo_fabulae",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
       "id": "repo_scream_ui-\u003etech_audio",
       "source": "repo_scream_ui",
       "target": "tech_audio",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
       "id": "repo_scream_ui-\u003etech_typescript",
       "source": "repo_scream_ui",
       "target": "tech_typescript",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_agentskills-\u003etech_ai",
-      "source": "repo_agentskills",
-      "target": "tech_ai",
-      "label": "implements"
-    },
-    {
-      "id": "repo_agentskills-\u003etech_go",
-      "source": "repo_agentskills",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_editorial_look-\u003etech_go",
-      "source": "repo_editorial_look",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_moonshine_go-\u003etech_ai",
-      "source": "repo_moonshine_go",
-      "target": "tech_ai",
-      "label": "implements"
-    },
-    {
-      "id": "repo_moonshine_go-\u003etech_audio",
-      "source": "repo_moonshine_go",
-      "target": "tech_audio",
-      "label": "implements"
-    },
-    {
-      "id": "repo_moonshine_go-\u003etech_cli",
-      "source": "repo_moonshine_go",
+      "id": "repo_go_rmscene-\u003etech_cli",
+      "source": "repo_go_rmscene",
       "target": "tech_cli",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_moonshine_go-\u003etech_go",
-      "source": "repo_moonshine_go",
+      "id": "repo_go_rmscene-\u003etech_go",
+      "source": "repo_go_rmscene",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_moonshine_rs-\u003etech_audio",
-      "source": "repo_moonshine_rs",
-      "target": "tech_audio",
-      "label": "implements"
-    },
-    {
-      "id": "repo_moonshine_rs-\u003etech_rust",
-      "source": "repo_moonshine_rs",
-      "target": "tech_rust",
-      "label": "implements"
-    },
-    {
-      "id": "repo_take3bounce-\u003etech_ai",
-      "source": "repo_take3bounce",
+      "id": "repo_substrate_local-\u003etech_ai",
+      "source": "repo_substrate_local",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_take3bounce-\u003etech_audio",
-      "source": "repo_take3bounce",
-      "target": "tech_audio",
-      "label": "implements"
-    },
-    {
-      "id": "repo_take3bounce-\u003etech_go",
-      "source": "repo_take3bounce",
+      "id": "repo_substrate_local-\u003etech_go",
+      "source": "repo_substrate_local",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_take3bounce-\u003etech_typescript",
-      "source": "repo_take3bounce",
-      "target": "tech_typescript",
-      "label": "implements"
-    },
-    {
-      "id": "repo_banana_weather-\u003etech_go",
-      "source": "repo_banana_weather",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_cloud_interactions_go-\u003etech_ai",
-      "source": "repo_cloud_interactions_go",
+      "id": "repo_ax_experiments-\u003etech_ai",
+      "source": "repo_ax_experiments",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_cloud_interactions_go-\u003etech_go",
-      "source": "repo_cloud_interactions_go",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_riptide-\u003etech_ai",
-      "source": "repo_riptide",
-      "target": "tech_ai",
-      "label": "implements"
-    },
-    {
-      "id": "repo_riptide-\u003etech_go",
-      "source": "repo_riptide",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_spark_agent_tools-\u003etech_mcp",
-      "source": "repo_spark_agent_tools",
+      "id": "repo_binder-\u003etech_mcp",
+      "source": "repo_binder",
       "target": "tech_mcp",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_spark_agent_tools-\u003etech_ai",
-      "source": "repo_spark_agent_tools",
+      "id": "repo_binder-\u003etech_ai",
+      "source": "repo_binder",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_spark_agent_tools-\u003etech_go",
-      "source": "repo_spark_agent_tools",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2a_cli-\u003etech_a2a",
-      "source": "repo_a2a_cli",
-      "target": "tech_a2a",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2a_cli-\u003etech_ai",
-      "source": "repo_a2a_cli",
-      "target": "tech_ai",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2a_cli-\u003etech_cli",
-      "source": "repo_a2a_cli",
+      "id": "repo_binder-\u003etech_cli",
+      "source": "repo_binder",
       "target": "tech_cli",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_a2a_cli-\u003etech_go",
-      "source": "repo_a2a_cli",
+      "id": "repo_binder-\u003etech_go",
+      "source": "repo_binder",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_pandemonium-\u003etech_go",
-      "source": "repo_pandemonium",
-      "target": "tech_go",
-      "label": "implements"
+      "id": "repo_ax_central-\u003etech_typescript",
+      "source": "repo_ax_central",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_a2acli-\u003etech_a2a",
-      "source": "repo_a2acli",
-      "target": "tech_a2a",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2acli-\u003etech_cli",
-      "source": "repo_a2acli",
-      "target": "tech_cli",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2acli-\u003etech_go",
-      "source": "repo_a2acli",
-      "target": "tech_go",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2a_experiments-\u003etech_a2a",
-      "source": "repo_a2a_experiments",
-      "target": "tech_a2a",
-      "label": "implements"
-    },
-    {
-      "id": "repo_a2a_experiments-\u003etech_ai",
-      "source": "repo_a2a_experiments",
+      "id": "repo_agent_skills-\u003etech_ai",
+      "source": "repo_agent_skills",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
-      "id": "repo_a2a_experiments-\u003etech_go",
-      "source": "repo_a2a_experiments",
+      "id": "repo_agent_skills-\u003etech_typescript",
+      "source": "repo_agent_skills",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_okf_proto-\u003etech_go",
+      "source": "repo_okf_proto",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_repotographer-\u003etech_typescript",
+      "source": "repo_repotographer",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_iap_manager-\u003etech_python",
+      "source": "repo_iap_manager",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_iap_manager-\u003etech_typescript",
+      "source": "repo_iap_manager",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_studio_scaffold-\u003etech_python",
+      "source": "repo_studio_scaffold",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_beads_run-\u003etech_mcp",
+      "source": "repo_beads_run",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_beads_run-\u003etech_go",
+      "source": "repo_beads_run",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_beads_run-\u003etech_typescript",
+      "source": "repo_beads_run",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_ax_images-\u003etech_ai",
+      "source": "repo_ax_images",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_ax_images-\u003etech_go",
+      "source": "repo_ax_images",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_omi_pixel-\u003etech_ai",
+      "source": "repo_omi_pixel",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
       "id": "repo_eldamoapi-\u003etech_ai",
       "source": "repo_eldamoapi",
       "target": "tech_ai",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
     },
     {
       "id": "repo_eldamoapi-\u003etech_go",
       "source": "repo_eldamoapi",
       "target": "tech_go",
-      "label": "implements"
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_drivectl-\u003etech_cli",
+      "source": "repo_drivectl",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_drivectl-\u003etech_go",
+      "source": "repo_drivectl",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2acli-\u003etech_a2a",
+      "source": "repo_a2acli",
+      "target": "tech_a2a",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2acli-\u003etech_cli",
+      "source": "repo_a2acli",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2acli-\u003etech_go",
+      "source": "repo_a2acli",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mcp_server_go_template-\u003etech_mcp",
+      "source": "repo_mcp_server_go_template",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mcp_server_go_template-\u003etech_ai",
+      "source": "repo_mcp_server_go_template",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mcp_server_go_template-\u003etech_go",
+      "source": "repo_mcp_server_go_template",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_livebridge_examples-\u003etech_ai",
+      "source": "repo_livebridge_examples",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_livebridge-\u003etech_ai",
+      "source": "repo_livebridge",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_livebridge-\u003etech_go",
+      "source": "repo_livebridge",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_lustrous_lit-\u003etech_typescript",
+      "source": "repo_lustrous_lit",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_montage-\u003etech_go",
+      "source": "repo_montage",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_homectl-\u003etech_mcp",
+      "source": "repo_homectl",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_homectl-\u003etech_ai",
+      "source": "repo_homectl",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_homectl-\u003etech_cli",
+      "source": "repo_homectl",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_homectl-\u003etech_go",
+      "source": "repo_homectl",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_httpserver-\u003etech_go",
+      "source": "repo_httpserver",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_steamer-\u003etech_cli",
+      "source": "repo_steamer",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_steamer-\u003etech_go",
+      "source": "repo_steamer",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_take3bounce-\u003etech_ai",
+      "source": "repo_take3bounce",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_take3bounce-\u003etech_audio",
+      "source": "repo_take3bounce",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_take3bounce-\u003etech_typescript",
+      "source": "repo_take3bounce",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_SonosFlow-\u003etech_mcp",
+      "source": "repo_SonosFlow",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentio_contributions-\u003etech_go",
+      "source": "repo_credentio_contributions",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentio_contributions-\u003etech_python",
+      "source": "repo_credentio_contributions",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentio_contributions-\u003etech_typescript",
+      "source": "repo_credentio_contributions",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_share_with-\u003etech_go",
+      "source": "repo_share_with",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_yt_cli-\u003etech_ai",
+      "source": "repo_yt_cli",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_yt_cli-\u003etech_cli",
+      "source": "repo_yt_cli",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_yt_cli-\u003etech_go",
+      "source": "repo_yt_cli",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mizan-\u003etech_ai",
+      "source": "repo_mizan",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mizan-\u003etech_go",
+      "source": "repo_mizan",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_moonshine_go-\u003etech_audio",
+      "source": "repo_moonshine_go",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_moonshine_go-\u003etech_cli",
+      "source": "repo_moonshine_go",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_moonshine_go-\u003etech_go",
+      "source": "repo_moonshine_go",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_moonshine_rs-\u003etech_audio",
+      "source": "repo_moonshine_rs",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_moonshine_rs-\u003etech_rust",
+      "source": "repo_moonshine_rs",
+      "target": "tech_rust",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_docs_latex_addon-\u003etech_typescript",
+      "source": "repo_docs_latex_addon",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_dgem-\u003etech_go",
+      "source": "repo_dgem",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_banana_weather-\u003etech_go",
+      "source": "repo_banana_weather",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_agentic_video_go-\u003etech_ai",
+      "source": "repo_gemini_agentic_video_go",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_agentic_video_go-\u003etech_go",
+      "source": "repo_gemini_agentic_video_go",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_spark_agent_tools-\u003etech_mcp",
+      "source": "repo_spark_agent_tools",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_spark_agent_tools-\u003etech_ai",
+      "source": "repo_spark_agent_tools",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_spark_agent_tools-\u003etech_go",
+      "source": "repo_spark_agent_tools",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_riptide-\u003etech_ai",
+      "source": "repo_riptide",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_riptide-\u003etech_go",
+      "source": "repo_riptide",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_pixie_anim-\u003etech_rust",
+      "source": "repo_pixie_anim",
+      "target": "tech_rust",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_eldamo_app-\u003etech_typescript",
+      "source": "repo_eldamo_app",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_audio_tools_for_agents-\u003etech_audio",
+      "source": "repo_audio_tools_for_agents",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_audio_tools_for_agents-\u003etech_python",
+      "source": "repo_audio_tools_for_agents",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_agentskills-\u003etech_ai",
+      "source": "repo_agentskills",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_agentskills-\u003etech_typescript",
+      "source": "repo_agentskills",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_pandemonium-\u003etech_go",
+      "source": "repo_pandemonium",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_morphlab-\u003etech_ai",
+      "source": "repo_morphlab",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_morphlab-\u003etech_typescript",
+      "source": "repo_morphlab",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mattey_banana-\u003etech_typescript",
+      "source": "repo_mattey_banana",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_docstats-\u003etech_mcp",
+      "source": "repo_docstats",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_docstats-\u003etech_python",
+      "source": "repo_docstats",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentialctl-\u003etech_cli",
+      "source": "repo_credentialctl",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentialctl-\u003etech_go",
+      "source": "repo_credentialctl",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentio_validator_web-\u003etech_typescript",
+      "source": "repo_credentio_validator_web",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_cloud_interactions_go-\u003etech_ai",
+      "source": "repo_cloud_interactions_go",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_cloud_interactions_go-\u003etech_go",
+      "source": "repo_cloud_interactions_go",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2a_experiments-\u003etech_a2a",
+      "source": "repo_a2a_experiments",
+      "target": "tech_a2a",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2a_experiments-\u003etech_ai",
+      "source": "repo_a2a_experiments",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2a_experiments-\u003etech_go",
+      "source": "repo_a2a_experiments",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_griffintts-\u003etech_audio",
+      "source": "repo_griffintts",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_griffintts-\u003etech_go",
+      "source": "repo_griffintts",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_kokoro_rs-\u003etech_audio",
+      "source": "repo_kokoro_rs",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_kokoro_rs-\u003etech_cli",
+      "source": "repo_kokoro_rs",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_kokoro_rs-\u003etech_rust",
+      "source": "repo_kokoro_rs",
+      "target": "tech_rust",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemma4_tuning-\u003etech_python",
+      "source": "repo_gemma4_tuning",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_ai_paper_reproductions-\u003etech_python",
+      "source": "repo_ai_paper_reproductions",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_watcher-\u003etech_ai",
+      "source": "repo_watcher",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_jibotool-\u003etech_cli",
+      "source": "repo_jibotool",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_jibotool-\u003etech_go",
+      "source": "repo_jibotool",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemma_stt-\u003etech_ai",
+      "source": "repo_gemma_stt",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemma_stt-\u003etech_audio",
+      "source": "repo_gemma_stt",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemma_stt-\u003etech_cli",
+      "source": "repo_gemma_stt",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemma_stt-\u003etech_python",
+      "source": "repo_gemma_stt",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_jiborelay-\u003etech_go",
+      "source": "repo_jiborelay",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_fishaudio-\u003etech_ai",
+      "source": "repo_fishaudio",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_fishaudio-\u003etech_python",
+      "source": "repo_fishaudio",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_magnifica_epub-\u003etech_go",
+      "source": "repo_magnifica_epub",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_pdf2epub-\u003etech_python",
+      "source": "repo_pdf2epub",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_misotts_mlx-\u003etech_ai",
+      "source": "repo_misotts_mlx",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_misotts_mlx-\u003etech_python",
+      "source": "repo_misotts_mlx",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_pirate_weather-\u003etech_ai",
+      "source": "repo_pirate_weather",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_pirate_weather-\u003etech_go",
+      "source": "repo_pirate_weather",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_AudioVoxBench-\u003etech_ai",
+      "source": "repo_AudioVoxBench",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_AudioVoxBench-\u003etech_audio",
+      "source": "repo_AudioVoxBench",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_cloud_status-\u003etech_mcp",
+      "source": "repo_cloud_status",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_cloud_status-\u003etech_cli",
+      "source": "repo_cloud_status",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_cloud_status-\u003etech_go",
+      "source": "repo_cloud_status",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_apikeyscan-\u003etech_go",
+      "source": "repo_apikeyscan",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_on_rails-\u003etech_ai",
+      "source": "repo_gemini_on_rails",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_litflow-\u003etech_typescript",
+      "source": "repo_litflow",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_filterjson-\u003etech_typescript",
+      "source": "repo_filterjson",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_dot_to_xyflow-\u003etech_go",
+      "source": "repo_dot_to_xyflow",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_echo_storyteller-\u003etech_ai",
+      "source": "repo_echo_storyteller",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_echo_storyteller-\u003etech_audio",
+      "source": "repo_echo_storyteller",
+      "target": "tech_audio",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_adk_go_tutorial-\u003etech_ai",
+      "source": "repo_adk_go_tutorial",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_adk_go_tutorial-\u003etech_go",
+      "source": "repo_adk_go_tutorial",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_learning_a2a-\u003etech_a2a",
+      "source": "repo_learning_a2a",
+      "target": "tech_a2a",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_learning_a2a-\u003etech_go",
+      "source": "repo_learning_a2a",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_image_generation-\u003etech_go",
+      "source": "repo_image_generation",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_calctl-\u003etech_mcp",
+      "source": "repo_calctl",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_calctl-\u003etech_go",
+      "source": "repo_calctl",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_youtubectl-\u003etech_go",
+      "source": "repo_youtubectl",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mcp_google_drive-\u003etech_mcp",
+      "source": "repo_mcp_google_drive",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mcp_google_drive-\u003etech_go",
+      "source": "repo_mcp_google_drive",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_html2pdf-\u003etech_go",
+      "source": "repo_html2pdf",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_internet_clock-\u003etech_python",
+      "source": "repo_internet_clock",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gen-\u003etech_ai",
+      "source": "repo_gen",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gen-\u003etech_cli",
+      "source": "repo_gen",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gen-\u003etech_go",
+      "source": "repo_gen",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_mcp-\u003etech_mcp",
+      "source": "repo_gemini_mcp",
+      "target": "tech_mcp",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_mcp-\u003etech_ai",
+      "source": "repo_gemini_mcp",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_mcp-\u003etech_python",
+      "source": "repo_gemini_mcp",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mesop_arena-\u003etech_python",
+      "source": "repo_mesop_arena",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_drivetogcs-\u003etech_go",
+      "source": "repo_drivetogcs",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_websockets_proxy-\u003etech_ai",
+      "source": "repo_gemini_websockets_proxy",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gemini_websockets_proxy-\u003etech_python",
+      "source": "repo_gemini_websockets_proxy",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_gecko_agent-\u003etech_ai",
+      "source": "repo_gecko_agent",
+      "target": "tech_ai",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_soapgen_cli-\u003etech_cli",
+      "source": "repo_soapgen_cli",
+      "target": "tech_cli",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mesop_svg_icon-\u003etech_python",
+      "source": "repo_mesop_svg_icon",
+      "target": "tech_python",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_mesop_svg_icon-\u003etech_typescript",
+      "source": "repo_mesop_svg_icon",
+      "target": "tech_typescript",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_openapi_from_grpc-\u003etech_go",
+      "source": "repo_openapi_from_grpc",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_rss2mp3s-\u003etech_go",
+      "source": "repo_rss2mp3s",
+      "target": "tech_go",
+      "label": "implements",
+      "kind": "implements",
+      "weight": 1
+    },
+    {
+      "id": "repo_a2a_experiments-\u003erepo_cloud_interactions_go",
+      "source": "repo_a2a_experiments",
+      "target": "repo_cloud_interactions_go",
+      "label": "depends on",
+      "kind": "depends_on",
+      "weight": 1
+    },
+    {
+      "id": "repo_binder-\u003erepo_okf_proto",
+      "source": "repo_binder",
+      "target": "repo_okf_proto",
+      "label": "depends on",
+      "kind": "depends_on",
+      "weight": 1
+    },
+    {
+      "id": "repo_credentialctl-\u003erepo_credentio_contributions",
+      "source": "repo_credentialctl",
+      "target": "repo_credentio_contributions",
+      "label": "depends on",
+      "kind": "depends_on",
+      "weight": 1
+    },
+    {
+      "id": "repo_fabulae~repo_echo_storyteller",
+      "source": "repo_fabulae",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.879
+    },
+    {
+      "id": "repo_fabulae~repo_griffintts",
+      "source": "repo_fabulae",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.877
+    },
+    {
+      "id": "repo_fabulae~repo_magnifica_epub",
+      "source": "repo_fabulae",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.863
+    },
+    {
+      "id": "repo_scream_ui~repo_lustrous_lit",
+      "source": "repo_scream_ui",
+      "target": "repo_lustrous_lit",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.902
+    },
+    {
+      "id": "repo_scream_ui~repo_litflow",
+      "source": "repo_scream_ui",
+      "target": "repo_litflow",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.882
+    },
+    {
+      "id": "repo_scream_ui~repo_credentio_validator_web",
+      "source": "repo_scream_ui",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.868
+    },
+    {
+      "id": "repo_homebrew_tap~repo_gemini_on_rails",
+      "source": "repo_homebrew_tap",
+      "target": "repo_gemini_on_rails",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_homebrew_tap~repo_magnifica_epub",
+      "source": "repo_homebrew_tap",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.829
+    },
+    {
+      "id": "repo_homebrew_tap~repo_youtubectl",
+      "source": "repo_homebrew_tap",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.823
+    },
+    {
+      "id": "repo_go_rmscene~repo_binder",
+      "source": "repo_go_rmscene",
+      "target": "repo_binder",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_go_rmscene~repo_drivectl",
+      "source": "repo_go_rmscene",
+      "target": "repo_drivectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.847
+    },
+    {
+      "id": "repo_go_rmscene~repo_magnifica_epub",
+      "source": "repo_go_rmscene",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.844
+    },
+    {
+      "id": "repo_substrate_local~repo_ax_images",
+      "source": "repo_substrate_local",
+      "target": "repo_ax_images",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.862
+    },
+    {
+      "id": "repo_substrate_local~repo_eldamoapi",
+      "source": "repo_substrate_local",
+      "target": "repo_eldamoapi",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_substrate_local~repo_homectl",
+      "source": "repo_substrate_local",
+      "target": "repo_homectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.855
+    },
+    {
+      "id": "repo_ax_experiments~repo_a2a_experiments",
+      "source": "repo_ax_experiments",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.882
+    },
+    {
+      "id": "repo_ax_experiments~repo_adk_go_tutorial",
+      "source": "repo_ax_experiments",
+      "target": "repo_adk_go_tutorial",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.868
+    },
+    {
+      "id": "repo_ax_experiments~repo_ax_images",
+      "source": "repo_ax_experiments",
+      "target": "repo_ax_images",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.858
+    },
+    {
+      "id": "repo_binder~repo_a2acli",
+      "source": "repo_binder",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.89
+    },
+    {
+      "id": "repo_binder~repo_yt_cli",
+      "source": "repo_binder",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.886
+    },
+    {
+      "id": "repo_ax_central~repo_eldamo_app",
+      "source": "repo_ax_central",
+      "target": "repo_eldamo_app",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.889
+    },
+    {
+      "id": "repo_ax_central~repo_watcher",
+      "source": "repo_ax_central",
+      "target": "repo_watcher",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.877
+    },
+    {
+      "id": "repo_ax_central~repo_credentio_validator_web",
+      "source": "repo_ax_central",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.874
+    },
+    {
+      "id": "repo_agent_skills~repo_agentskills",
+      "source": "repo_agent_skills",
+      "target": "repo_agentskills",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.932
+    },
+    {
+      "id": "repo_agent_skills~repo_repotographer",
+      "source": "repo_agent_skills",
+      "target": "repo_repotographer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.871
+    },
+    {
+      "id": "repo_agent_skills~repo_learning_a2a",
+      "source": "repo_agent_skills",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.869
+    },
+    {
+      "id": "repo_okf_proto~repo_magnifica_epub",
+      "source": "repo_okf_proto",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.854
+    },
+    {
+      "id": "repo_okf_proto~repo_cloud_interactions_go",
+      "source": "repo_okf_proto",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.852
+    },
+    {
+      "id": "repo_okf_bundles~repo_binder",
+      "source": "repo_okf_bundles",
+      "target": "repo_binder",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_okf_bundles~repo_okf_proto",
+      "source": "repo_okf_bundles",
+      "target": "repo_okf_proto",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.848
+    },
+    {
+      "id": "repo_okf_bundles~repo_repotographer",
+      "source": "repo_okf_bundles",
+      "target": "repo_repotographer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.826
+    },
+    {
+      "id": "repo_repotographer~repo_ax_central",
+      "source": "repo_repotographer",
+      "target": "repo_ax_central",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.863
+    },
+    {
+      "id": "repo_repotographer~repo_eldamo_app",
+      "source": "repo_repotographer",
+      "target": "repo_eldamo_app",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.862
+    },
+    {
+      "id": "repo_iap_manager~repo_beads_run",
+      "source": "repo_iap_manager",
+      "target": "repo_beads_run",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.849
+    },
+    {
+      "id": "repo_iap_manager~repo_credentio_contributions",
+      "source": "repo_iap_manager",
+      "target": "repo_credentio_contributions",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.832
+    },
+    {
+      "id": "repo_iap_manager~repo_docstats",
+      "source": "repo_iap_manager",
+      "target": "repo_docstats",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.832
+    },
+    {
+      "id": "repo_studio_scaffold~repo_mesop_svg_icon",
+      "source": "repo_studio_scaffold",
+      "target": "repo_mesop_svg_icon",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_studio_scaffold~repo_misotts_mlx",
+      "source": "repo_studio_scaffold",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.854
+    },
+    {
+      "id": "repo_studio_scaffold~repo_mesop_arena",
+      "source": "repo_studio_scaffold",
+      "target": "repo_mesop_arena",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.847
+    },
+    {
+      "id": "repo_beads_run~repo_lustrous_lit",
+      "source": "repo_beads_run",
+      "target": "repo_lustrous_lit",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.865
+    },
+    {
+      "id": "repo_beads_run~repo_cloud_status",
+      "source": "repo_beads_run",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_beads_run~repo_ax_central",
+      "source": "repo_beads_run",
+      "target": "repo_ax_central",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_ax_images~repo_a2a_experiments",
+      "source": "repo_ax_images",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.87
+    },
+    {
+      "id": "repo_ax_images~repo_gemini_agentic_video_go",
+      "source": "repo_ax_images",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.867
+    },
+    {
+      "id": "repo_ax_images~repo_adk_go_tutorial",
+      "source": "repo_ax_images",
+      "target": "repo_adk_go_tutorial",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.863
+    },
+    {
+      "id": "repo_omi_pixel~repo_editorial_look",
+      "source": "repo_omi_pixel",
+      "target": "repo_editorial_look",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.884
+    },
+    {
+      "id": "repo_omi_pixel~repo_echo_storyteller",
+      "source": "repo_omi_pixel",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.875
+    },
+    {
+      "id": "repo_omi_pixel~repo_flutter_edge",
+      "source": "repo_omi_pixel",
+      "target": "repo_flutter_edge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_eldamoapi~repo_adk_go_tutorial",
+      "source": "repo_eldamoapi",
+      "target": "repo_adk_go_tutorial",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.884
+    },
+    {
+      "id": "repo_eldamoapi~repo_a2a_experiments",
+      "source": "repo_eldamoapi",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.877
+    },
+    {
+      "id": "repo_eldamoapi~repo_eldamo_app",
+      "source": "repo_eldamoapi",
+      "target": "repo_eldamo_app",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.874
+    },
+    {
+      "id": "repo_drivectl~repo_a2acli",
+      "source": "repo_drivectl",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.918
+    },
+    {
+      "id": "repo_drivectl~repo_jibotool",
+      "source": "repo_drivectl",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.905
+    },
+    {
+      "id": "repo_drivectl~repo_youtubectl",
+      "source": "repo_drivectl",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.903
+    },
+    {
+      "id": "repo_a2acli~repo_jibotool",
+      "source": "repo_a2acli",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.919
+    },
+    {
+      "id": "repo_a2acli~repo_yt_cli",
+      "source": "repo_a2acli",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.915
+    },
+    {
+      "id": "repo_mcp_server_go_template~repo_calctl",
+      "source": "repo_mcp_server_go_template",
+      "target": "repo_calctl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.895
+    },
+    {
+      "id": "repo_mcp_server_go_template~repo_mcp_google_drive",
+      "source": "repo_mcp_server_go_template",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.89
+    },
+    {
+      "id": "repo_mcp_server_go_template~repo_binder",
+      "source": "repo_mcp_server_go_template",
+      "target": "repo_binder",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.878
+    },
+    {
+      "id": "repo_livebridge_examples~repo_livebridge",
+      "source": "repo_livebridge_examples",
+      "target": "repo_livebridge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.901
+    },
+    {
+      "id": "repo_livebridge_examples~repo_gemini_on_rails",
+      "source": "repo_livebridge_examples",
+      "target": "repo_gemini_on_rails",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.864
+    },
+    {
+      "id": "repo_livebridge_examples~repo_gemini_websockets_proxy",
+      "source": "repo_livebridge_examples",
+      "target": "repo_gemini_websockets_proxy",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_livebridge~repo_a2a_experiments",
+      "source": "repo_livebridge",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.886
+    },
+    {
+      "id": "repo_livebridge~repo_gemini_agentic_video_go",
+      "source": "repo_livebridge",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.886
+    },
+    {
+      "id": "repo_lustrous_lit~repo_litflow",
+      "source": "repo_lustrous_lit",
+      "target": "repo_litflow",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.894
+    },
+    {
+      "id": "repo_lustrous_lit~repo_credentio_validator_web",
+      "source": "repo_lustrous_lit",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.89
+    },
+    {
+      "id": "repo_montage~repo_adk_go_tutorial",
+      "source": "repo_montage",
+      "target": "repo_adk_go_tutorial",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.817
+    },
+    {
+      "id": "repo_montage~repo_gemini_agentic_video_go",
+      "source": "repo_montage",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.816
+    },
+    {
+      "id": "repo_montage~repo_image_generation",
+      "source": "repo_montage",
+      "target": "repo_image_generation",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.815
+    },
+    {
+      "id": "repo_homectl~repo_mcp_server_go_template",
+      "source": "repo_homectl",
+      "target": "repo_mcp_server_go_template",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.865
+    },
+    {
+      "id": "repo_homectl~repo_yt_cli",
+      "source": "repo_homectl",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.862
+    },
+    {
+      "id": "repo_homectl~repo_calctl",
+      "source": "repo_homectl",
+      "target": "repo_calctl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_httpserver~repo_youtubectl",
+      "source": "repo_httpserver",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_httpserver~repo_magnifica_epub",
+      "source": "repo_httpserver",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_httpserver~repo_mcp_server_go_template",
+      "source": "repo_httpserver",
+      "target": "repo_mcp_server_go_template",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_steamer~repo_a2acli",
+      "source": "repo_steamer",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.899
+    },
+    {
+      "id": "repo_steamer~repo_drivectl",
+      "source": "repo_steamer",
+      "target": "repo_drivectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.897
+    },
+    {
+      "id": "repo_steamer~repo_jibotool",
+      "source": "repo_steamer",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.882
+    },
+    {
+      "id": "repo_take3bounce~repo_echo_storyteller",
+      "source": "repo_take3bounce",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.852
+    },
+    {
+      "id": "repo_take3bounce~repo_morphlab",
+      "source": "repo_take3bounce",
+      "target": "repo_morphlab",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.847
+    },
+    {
+      "id": "repo_take3bounce~repo_griffintts",
+      "source": "repo_take3bounce",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.842
+    },
+    {
+      "id": "repo_SonosFlow~repo_screener",
+      "source": "repo_SonosFlow",
+      "target": "repo_screener",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_SonosFlow~repo_magenta_player",
+      "source": "repo_SonosFlow",
+      "target": "repo_magenta_player",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_SonosFlow~repo_misotts_mlx",
+      "source": "repo_SonosFlow",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.854
+    },
+    {
+      "id": "repo_credentio_contributions~repo_credentio_validator_web",
+      "source": "repo_credentio_contributions",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.883
+    },
+    {
+      "id": "repo_credentio_contributions~repo_beads_run",
+      "source": "repo_credentio_contributions",
+      "target": "repo_beads_run",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.848
+    },
+    {
+      "id": "repo_share_with~repo_drivetogcs",
+      "source": "repo_share_with",
+      "target": "repo_drivetogcs",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.816
+    },
+    {
+      "id": "repo_share_with~repo_image_generation",
+      "source": "repo_share_with",
+      "target": "repo_image_generation",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.807
+    },
+    {
+      "id": "repo_share_with~repo_griffintts",
+      "source": "repo_share_with",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.807
+    },
+    {
+      "id": "repo_yt_cli~repo_youtubectl",
+      "source": "repo_yt_cli",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.916
+    },
+    {
+      "id": "repo_yt_cli~repo_gen",
+      "source": "repo_yt_cli",
+      "target": "repo_gen",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.898
+    },
+    {
+      "id": "repo_mizan_templates~repo_mizan",
+      "source": "repo_mizan_templates",
+      "target": "repo_mizan",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.798
+    },
+    {
+      "id": "repo_mizan_templates~repo_dgem",
+      "source": "repo_mizan_templates",
+      "target": "repo_dgem",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.771
+    },
+    {
+      "id": "repo_mizan_templates~repo_gecko_agent",
+      "source": "repo_mizan_templates",
+      "target": "repo_gecko_agent",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.769
+    },
+    {
+      "id": "repo_mizan~repo_cloud_interactions_go",
+      "source": "repo_mizan",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.887
+    },
+    {
+      "id": "repo_mizan~repo_gen",
+      "source": "repo_mizan",
+      "target": "repo_gen",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_mizan~repo_cloud_status",
+      "source": "repo_mizan",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.853
+    },
+    {
+      "id": "repo_moonshine_go~repo_moonshine_rs",
+      "source": "repo_moonshine_go",
+      "target": "repo_moonshine_rs",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.885
+    },
+    {
+      "id": "repo_moonshine_go~repo_yt_cli",
+      "source": "repo_moonshine_go",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.884
+    },
+    {
+      "id": "repo_moonshine_go~repo_binder",
+      "source": "repo_moonshine_go",
+      "target": "repo_binder",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.879
+    },
+    {
+      "id": "repo_moonshine_rs~repo_kokoro_rs",
+      "source": "repo_moonshine_rs",
+      "target": "repo_kokoro_rs",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.877
+    },
+    {
+      "id": "repo_moonshine_rs~repo_gemma_stt",
+      "source": "repo_moonshine_rs",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.845
+    },
+    {
+      "id": "repo_docs_latex_addon~repo_mattey_banana",
+      "source": "repo_docs_latex_addon",
+      "target": "repo_mattey_banana",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.827
+    },
+    {
+      "id": "repo_docs_latex_addon~repo_repotographer",
+      "source": "repo_docs_latex_addon",
+      "target": "repo_repotographer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.826
+    },
+    {
+      "id": "repo_docs_latex_addon~repo_lustrous_lit",
+      "source": "repo_docs_latex_addon",
+      "target": "repo_lustrous_lit",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.824
+    },
+    {
+      "id": "repo_dgem~repo_cloud_interactions_go",
+      "source": "repo_dgem",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_dgem~repo_gemini_agentic_video_go",
+      "source": "repo_dgem",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.853
+    },
+    {
+      "id": "repo_dgem~repo_mizan",
+      "source": "repo_dgem",
+      "target": "repo_mizan",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.85
+    },
+    {
+      "id": "repo_banana_weather~repo_image_generation",
+      "source": "repo_banana_weather",
+      "target": "repo_image_generation",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.905
+    },
+    {
+      "id": "repo_banana_weather~repo_cloud_interactions_go",
+      "source": "repo_banana_weather",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.868
+    },
+    {
+      "id": "repo_banana_weather~repo_cloud_status",
+      "source": "repo_banana_weather",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_gemini_agentic_video_go~repo_a2a_experiments",
+      "source": "repo_gemini_agentic_video_go",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.894
+    },
+    {
+      "id": "repo_gemini_agentic_video_go~repo_yt_cli",
+      "source": "repo_gemini_agentic_video_go",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.876
+    },
+    {
+      "id": "repo_media_browser_app~repo_screener",
+      "source": "repo_media_browser_app",
+      "target": "repo_screener",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.864
+    },
+    {
+      "id": "repo_media_browser_app~repo_magnifica_epub",
+      "source": "repo_media_browser_app",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.862
+    },
+    {
+      "id": "repo_media_browser_app~repo_eldamo_app",
+      "source": "repo_media_browser_app",
+      "target": "repo_eldamo_app",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.86
+    },
+    {
+      "id": "repo_editorial_look~repo_flutter_edge",
+      "source": "repo_editorial_look",
+      "target": "repo_flutter_edge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.87
+    },
+    {
+      "id": "repo_editorial_look~repo_echo_storyteller",
+      "source": "repo_editorial_look",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_spark_agent_tools~repo_mcp_server_go_template",
+      "source": "repo_spark_agent_tools",
+      "target": "repo_mcp_server_go_template",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_spark_agent_tools~repo_gemini_mcp",
+      "source": "repo_spark_agent_tools",
+      "target": "repo_gemini_mcp",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.855
+    },
+    {
+      "id": "repo_spark_agent_tools~repo_mcp_google_drive",
+      "source": "repo_spark_agent_tools",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.854
+    },
+    {
+      "id": "repo_riptide~repo_gemini_agentic_video_go",
+      "source": "repo_riptide",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.858
+    },
+    {
+      "id": "repo_riptide~repo_livebridge",
+      "source": "repo_riptide",
+      "target": "repo_livebridge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.85
+    },
+    {
+      "id": "repo_riptide~repo_gen",
+      "source": "repo_riptide",
+      "target": "repo_gen",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.843
+    },
+    {
+      "id": "repo_pixie_anim~repo_kokoro_rs",
+      "source": "repo_pixie_anim",
+      "target": "repo_kokoro_rs",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.839
+    },
+    {
+      "id": "repo_pixie_anim~repo_moonshine_rs",
+      "source": "repo_pixie_anim",
+      "target": "repo_moonshine_rs",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.835
+    },
+    {
+      "id": "repo_pixie_anim~repo_lustrous_lit",
+      "source": "repo_pixie_anim",
+      "target": "repo_lustrous_lit",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.81
+    },
+    {
+      "id": "repo_audio_tools_for_agents~repo_fishaudio",
+      "source": "repo_audio_tools_for_agents",
+      "target": "repo_fishaudio",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.884
+    },
+    {
+      "id": "repo_audio_tools_for_agents~repo_gemma_stt",
+      "source": "repo_audio_tools_for_agents",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.877
+    },
+    {
+      "id": "repo_audio_tools_for_agents~repo_misotts_mlx",
+      "source": "repo_audio_tools_for_agents",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.868
+    },
+    {
+      "id": "repo_agentskills~repo_learning_a2a",
+      "source": "repo_agentskills",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.822
+    },
+    {
+      "id": "repo_agentskills~repo_morphlab",
+      "source": "repo_agentskills",
+      "target": "repo_morphlab",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.821
+    },
+    {
+      "id": "repo_pandemonium~repo_a2a_experiments",
+      "source": "repo_pandemonium",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_pandemonium~repo_gemini_agentic_video_go",
+      "source": "repo_pandemonium",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.853
+    },
+    {
+      "id": "repo_pandemonium~repo_livebridge",
+      "source": "repo_pandemonium",
+      "target": "repo_livebridge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_morphlab~repo_mattey_banana",
+      "source": "repo_morphlab",
+      "target": "repo_mattey_banana",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.883
+    },
+    {
+      "id": "repo_morphlab~repo_credentio_validator_web",
+      "source": "repo_morphlab",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_morphlab~repo_lustrous_lit",
+      "source": "repo_morphlab",
+      "target": "repo_lustrous_lit",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.86
+    },
+    {
+      "id": "repo_mattey_banana~repo_image_generation",
+      "source": "repo_mattey_banana",
+      "target": "repo_image_generation",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.876
+    },
+    {
+      "id": "repo_mattey_banana~repo_credentio_validator_web",
+      "source": "repo_mattey_banana",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.872
+    },
+    {
+      "id": "repo_docstats~repo_gemini_mcp",
+      "source": "repo_docstats",
+      "target": "repo_gemini_mcp",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.91
+    },
+    {
+      "id": "repo_docstats~repo_cloud_status",
+      "source": "repo_docstats",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.881
+    },
+    {
+      "id": "repo_docstats~repo_mcp_google_drive",
+      "source": "repo_docstats",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.88
+    },
+    {
+      "id": "repo_credentialctl~repo_drivectl",
+      "source": "repo_credentialctl",
+      "target": "repo_drivectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.884
+    },
+    {
+      "id": "repo_credentialctl~repo_a2acli",
+      "source": "repo_credentialctl",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.88
+    },
+    {
+      "id": "repo_credentialctl~repo_jibotool",
+      "source": "repo_credentialctl",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_localmgr~repo_screener",
+      "source": "repo_localmgr",
+      "target": "repo_screener",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.869
+    },
+    {
+      "id": "repo_localmgr~repo_SonosFlow",
+      "source": "repo_localmgr",
+      "target": "repo_SonosFlow",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.85
+    },
+    {
+      "id": "repo_localmgr~repo_steamer",
+      "source": "repo_localmgr",
+      "target": "repo_steamer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.845
+    },
+    {
+      "id": "repo_cloud_interactions_go~repo_gen",
+      "source": "repo_cloud_interactions_go",
+      "target": "repo_gen",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.897
+    },
+    {
+      "id": "repo_cloud_interactions_go~repo_mcp_google_drive",
+      "source": "repo_cloud_interactions_go",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.893
+    },
+    {
+      "id": "repo_cloud_interactions_go~repo_cloud_status",
+      "source": "repo_cloud_interactions_go",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.89
+    },
+    {
+      "id": "repo_a2a_experiments~repo_learning_a2a",
+      "source": "repo_a2a_experiments",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.905
+    },
+    {
+      "id": "repo_a2a_experiments~repo_a2acli",
+      "source": "repo_a2a_experiments",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.894
+    },
+    {
+      "id": "repo_griffintts~repo_jibotool",
+      "source": "repo_griffintts",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.879
+    },
+    {
+      "id": "repo_griffintts~repo_moonshine_go",
+      "source": "repo_griffintts",
+      "target": "repo_moonshine_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.875
+    },
+    {
+      "id": "repo_kokoro_rs~repo_gemma_stt",
+      "source": "repo_kokoro_rs",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.874
+    },
+    {
+      "id": "repo_kokoro_rs~repo_griffintts",
+      "source": "repo_kokoro_rs",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.87
+    },
+    {
+      "id": "repo_gemma4_tuning~repo_gemma_stt",
+      "source": "repo_gemma4_tuning",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.88
+    },
+    {
+      "id": "repo_gemma4_tuning~repo_audio_tools_for_agents",
+      "source": "repo_gemma4_tuning",
+      "target": "repo_audio_tools_for_agents",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.865
+    },
+    {
+      "id": "repo_gemma4_tuning~repo_misotts_mlx",
+      "source": "repo_gemma4_tuning",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.86
+    },
+    {
+      "id": "repo_flutter_edge~repo_learning_a2a",
+      "source": "repo_flutter_edge",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_flutter_edge~repo_echo_storyteller",
+      "source": "repo_flutter_edge",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_LyriaFlow~repo_magenta_player",
+      "source": "repo_LyriaFlow",
+      "target": "repo_magenta_player",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.863
+    },
+    {
+      "id": "repo_LyriaFlow~repo_SonosFlow",
+      "source": "repo_LyriaFlow",
+      "target": "repo_SonosFlow",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.836
+    },
+    {
+      "id": "repo_LyriaFlow~repo_screener",
+      "source": "repo_LyriaFlow",
+      "target": "repo_screener",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.821
+    },
+    {
+      "id": "repo_ai_paper_reproductions~repo_misotts_mlx",
+      "source": "repo_ai_paper_reproductions",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.869
+    },
+    {
+      "id": "repo_ai_paper_reproductions~repo_docstats",
+      "source": "repo_ai_paper_reproductions",
+      "target": "repo_docstats",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.864
+    },
+    {
+      "id": "repo_ai_paper_reproductions~repo_audio_tools_for_agents",
+      "source": "repo_ai_paper_reproductions",
+      "target": "repo_audio_tools_for_agents",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_watcher~repo_learning_a2a",
+      "source": "repo_watcher",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.885
+    },
+    {
+      "id": "repo_watcher~repo_echo_storyteller",
+      "source": "repo_watcher",
+      "target": "repo_echo_storyteller",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.865
+    },
+    {
+      "id": "repo_jibotool~repo_yt_cli",
+      "source": "repo_jibotool",
+      "target": "repo_yt_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.886
+    },
+    {
+      "id": "repo_jiborelay~repo_jibotool",
+      "source": "repo_jiborelay",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.864
+    },
+    {
+      "id": "repo_jiborelay~repo_gemini_websockets_proxy",
+      "source": "repo_jiborelay",
+      "target": "repo_gemini_websockets_proxy",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_jiborelay~repo_griffintts",
+      "source": "repo_jiborelay",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.848
+    },
+    {
+      "id": "repo_fishaudio~repo_misotts_mlx",
+      "source": "repo_fishaudio",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.896
+    },
+    {
+      "id": "repo_fishaudio~repo_gemma_stt",
+      "source": "repo_fishaudio",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.873
+    },
+    {
+      "id": "repo_magenta_player~repo_a2a_experiments",
+      "source": "repo_magenta_player",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.861
+    },
+    {
+      "id": "repo_magnifica_epub~repo_html2pdf",
+      "source": "repo_magnifica_epub",
+      "target": "repo_html2pdf",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.889
+    },
+    {
+      "id": "repo_magnifica_epub~repo_pdf2epub",
+      "source": "repo_magnifica_epub",
+      "target": "repo_pdf2epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.869
+    },
+    {
+      "id": "repo_magnifica_epub~repo_dot_to_xyflow",
+      "source": "repo_magnifica_epub",
+      "target": "repo_dot_to_xyflow",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.866
+    },
+    {
+      "id": "repo_pdf2epub~repo_fabulae",
+      "source": "repo_pdf2epub",
+      "target": "repo_fabulae",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.847
+    },
+    {
+      "id": "repo_pdf2epub~repo_html2pdf",
+      "source": "repo_pdf2epub",
+      "target": "repo_html2pdf",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.846
+    },
+    {
+      "id": "repo_pirate_weather~repo_banana_weather",
+      "source": "repo_pirate_weather",
+      "target": "repo_banana_weather",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.849
+    },
+    {
+      "id": "repo_pirate_weather~repo_gemini_agentic_video_go",
+      "source": "repo_pirate_weather",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.846
+    },
+    {
+      "id": "repo_pirate_weather~repo_riptide",
+      "source": "repo_pirate_weather",
+      "target": "repo_riptide",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.83
+    },
+    {
+      "id": "repo_AudioVoxBench~repo_audio_tools_for_agents",
+      "source": "repo_AudioVoxBench",
+      "target": "repo_audio_tools_for_agents",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_AudioVoxBench~repo_griffintts",
+      "source": "repo_AudioVoxBench",
+      "target": "repo_griffintts",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.843
+    },
+    {
+      "id": "repo_AudioVoxBench~repo_gemma_stt",
+      "source": "repo_AudioVoxBench",
+      "target": "repo_gemma_stt",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.84
+    },
+    {
+      "id": "repo_cloud_status~repo_calctl",
+      "source": "repo_cloud_status",
+      "target": "repo_calctl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.921
+    },
+    {
+      "id": "repo_cloud_status~repo_mcp_google_drive",
+      "source": "repo_cloud_status",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.899
+    },
+    {
+      "id": "repo_cloud_status~repo_a2acli",
+      "source": "repo_cloud_status",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.893
+    },
+    {
+      "id": "repo_apikeyscan~repo_cloud_status",
+      "source": "repo_apikeyscan",
+      "target": "repo_cloud_status",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.864
+    },
+    {
+      "id": "repo_apikeyscan~repo_cloud_interactions_go",
+      "source": "repo_apikeyscan",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_apikeyscan~repo_drivectl",
+      "source": "repo_apikeyscan",
+      "target": "repo_drivectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_gemini_on_rails~repo_a2a_experiments",
+      "source": "repo_gemini_on_rails",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.868
+    },
+    {
+      "id": "repo_litflow~repo_credentio_validator_web",
+      "source": "repo_litflow",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_filterjson~repo_repotographer",
+      "source": "repo_filterjson",
+      "target": "repo_repotographer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.858
+    },
+    {
+      "id": "repo_filterjson~repo_agent_skills",
+      "source": "repo_filterjson",
+      "target": "repo_agent_skills",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_filterjson~repo_credentio_validator_web",
+      "source": "repo_filterjson",
+      "target": "repo_credentio_validator_web",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.846
+    },
+    {
+      "id": "repo_dot_to_xyflow~repo_okf_proto",
+      "source": "repo_dot_to_xyflow",
+      "target": "repo_okf_proto",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.848
+    },
+    {
+      "id": "repo_dot_to_xyflow~repo_youtubectl",
+      "source": "repo_dot_to_xyflow",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.845
+    },
+    {
+      "id": "repo_adk_go_tutorial~repo_learning_a2a",
+      "source": "repo_adk_go_tutorial",
+      "target": "repo_learning_a2a",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.895
+    },
+    {
+      "id": "repo_adk_go_tutorial~repo_cloud_interactions_go",
+      "source": "repo_adk_go_tutorial",
+      "target": "repo_cloud_interactions_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.889
+    },
+    {
+      "id": "repo_image_generation~repo_gemini_agentic_video_go",
+      "source": "repo_image_generation",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.865
+    },
+    {
+      "id": "repo_calctl~repo_mcp_google_drive",
+      "source": "repo_calctl",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.916
+    },
+    {
+      "id": "repo_youtubectl~repo_a2acli",
+      "source": "repo_youtubectl",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.875
+    },
+    {
+      "id": "repo_html2pdf~repo_fabulae",
+      "source": "repo_html2pdf",
+      "target": "repo_fabulae",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.85
+    },
+    {
+      "id": "repo_internet_clock~repo_mesop_svg_icon",
+      "source": "repo_internet_clock",
+      "target": "repo_mesop_svg_icon",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.854
+    },
+    {
+      "id": "repo_internet_clock~repo_studio_scaffold",
+      "source": "repo_internet_clock",
+      "target": "repo_studio_scaffold",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.832
+    },
+    {
+      "id": "repo_internet_clock~repo_docstats",
+      "source": "repo_internet_clock",
+      "target": "repo_docstats",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.822
+    },
+    {
+      "id": "repo_gen~repo_a2acli",
+      "source": "repo_gen",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.909
+    },
+    {
+      "id": "repo_gemini_mcp~repo_gemini_websockets_proxy",
+      "source": "repo_gemini_mcp",
+      "target": "repo_gemini_websockets_proxy",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.89
+    },
+    {
+      "id": "repo_gemini_mcp~repo_mcp_google_drive",
+      "source": "repo_gemini_mcp",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.875
+    },
+    {
+      "id": "repo_mesop_arena~repo_misotts_mlx",
+      "source": "repo_mesop_arena",
+      "target": "repo_misotts_mlx",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.848
+    },
+    {
+      "id": "repo_mesop_arena~repo_mesop_svg_icon",
+      "source": "repo_mesop_arena",
+      "target": "repo_mesop_svg_icon",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.836
+    },
+    {
+      "id": "repo_drivetogcs~repo_drivectl",
+      "source": "repo_drivetogcs",
+      "target": "repo_drivectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.889
+    },
+    {
+      "id": "repo_drivetogcs~repo_mcp_google_drive",
+      "source": "repo_drivetogcs",
+      "target": "repo_mcp_google_drive",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.876
+    },
+    {
+      "id": "repo_drivetogcs~repo_youtubectl",
+      "source": "repo_drivetogcs",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.857
+    },
+    {
+      "id": "repo_gemini_websockets_proxy~repo_livebridge",
+      "source": "repo_gemini_websockets_proxy",
+      "target": "repo_livebridge",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.881
+    },
+    {
+      "id": "repo_gecko_agent~repo_gemini_agentic_video_go",
+      "source": "repo_gecko_agent",
+      "target": "repo_gemini_agentic_video_go",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.846
+    },
+    {
+      "id": "repo_gecko_agent~repo_a2a_experiments",
+      "source": "repo_gecko_agent",
+      "target": "repo_a2a_experiments",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.846
+    },
+    {
+      "id": "repo_gecko_agent~repo_agent_skills",
+      "source": "repo_gecko_agent",
+      "target": "repo_agent_skills",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.84
+    },
+    {
+      "id": "repo_soapgen_cli~repo_a2acli",
+      "source": "repo_soapgen_cli",
+      "target": "repo_a2acli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.859
+    },
+    {
+      "id": "repo_soapgen_cli~repo_gen",
+      "source": "repo_soapgen_cli",
+      "target": "repo_gen",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.858
+    },
+    {
+      "id": "repo_soapgen_cli~repo_jibotool",
+      "source": "repo_soapgen_cli",
+      "target": "repo_jibotool",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.847
+    },
+    {
+      "id": "repo_robotreadme_podcast~repo_media_browser_app",
+      "source": "repo_robotreadme_podcast",
+      "target": "repo_media_browser_app",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.855
+    },
+    {
+      "id": "repo_robotreadme_podcast~repo_magnifica_epub",
+      "source": "repo_robotreadme_podcast",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.852
+    },
+    {
+      "id": "repo_robotreadme_podcast~repo_rss2mp3s",
+      "source": "repo_robotreadme_podcast",
+      "target": "repo_rss2mp3s",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.849
+    },
+    {
+      "id": "repo_mesop_svg_icon~repo_repotographer",
+      "source": "repo_mesop_svg_icon",
+      "target": "repo_repotographer",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.856
+    },
+    {
+      "id": "repo_openapi_from_grpc~repo_okf_proto",
+      "source": "repo_openapi_from_grpc",
+      "target": "repo_okf_proto",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_openapi_from_grpc~repo_httpserver",
+      "source": "repo_openapi_from_grpc",
+      "target": "repo_httpserver",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.85
+    },
+    {
+      "id": "repo_openapi_from_grpc~repo_soapgen_cli",
+      "source": "repo_openapi_from_grpc",
+      "target": "repo_soapgen_cli",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.84
+    },
+    {
+      "id": "repo_rss2mp3s~repo_youtubectl",
+      "source": "repo_rss2mp3s",
+      "target": "repo_youtubectl",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.851
+    },
+    {
+      "id": "repo_rss2mp3s~repo_magnifica_epub",
+      "source": "repo_rss2mp3s",
+      "target": "repo_magnifica_epub",
+      "label": "related to",
+      "kind": "related_to",
+      "weight": 0.844
     }
   ]
 }
