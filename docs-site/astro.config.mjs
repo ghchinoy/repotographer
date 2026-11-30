@@ -24,6 +24,11 @@ export default defineConfig({
       ],
       sidebar: [
         {
+          label: 'Live Interactive Demo',
+          link: '/demo/',
+          attrs: { target: '_blank', rel: 'noopener noreferrer' },
+        },
+        {
           label: 'Getting Started',
           items: [{ autogenerate: { directory: 'getting-started' } }],
         },
